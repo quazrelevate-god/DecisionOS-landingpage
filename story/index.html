@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DecisionOS · Effortlessly organized, even when you’re away</title>
+<meta name="description" content="You built your business your way. DecisionOS, the autonomous business operating system, learns how your team already works. Dex, your AI chief of staff, follows through within the limits you set, so the business runs your way, even when you’re away.">
+<meta name="theme-color" content="#12050a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@400..600&family=Anek+Tamil:wght@400..600&family=Inter:ital,opsz,wght@0,14..32,300..600;1,14..32,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/dex-mascot.css">
+<link rel="stylesheet" href="css/story.css?v=5.4">
+<script>
+  /* The film runs only when motion is welcome and the screen can draw it. Otherwise the same script is a calm read. */
+  (function () {
+    var off = /[?&]motion=off/.test(location.search) || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches), gl = null;
+    if (!off) { try { gl = document.createElement("canvas").getContext("webgl2"); } catch (e) {} }
+    document.documentElement.className = off || !gl ? "js read" : "js film is-dark loading";
+  })();
+</script>
+<script type="importmap">
+  { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }
+</script>
+</head>
+<body>
+
+<a class="jump" href="#after">Skip to the end of the story</a>
+
+<header class="chrome" id="chrome">
+  <a class="brand" href="../" aria-label="DecisionOS, back to the home page"><span class="logo" aria-hidden="true"></span></a>
+  <a class="cta-s" href="https://www.decisionos.biz/signup" data-cta="signup">Start with your company</a>
+</header>
+
+<main id="top">
+<div id="track">
+<div id="stage">
+  <canvas id="cv" aria-hidden="true"></canvas>
+  <div id="dex" aria-hidden="true"></div>
+
+  <!-- The words of the story: real text, set above the picture. One line each (.ln); one quiet metal phrase per stop (.key). -->
+  <div id="words">
+    <section class="stop burg la" data-stop="1">
+      <h1><span class="ln hv">You built your business around you.</span> <span class="ln hl">So why can&rsquo;t it <em class="key">run without you?</em></span></h1>
+    </section>
+    <section class="stop burg lb" data-stop="2">
+      <h2><span class="ln hv">Everything waits for you.</span></h2>
+      <p class="ln s2 say"><span class="nb">&ldquo;Is it done?&rdquo;</span> <span class="nb">&ldquo;Did they get it?&rdquo;</span> <span class="nb">&ldquo;Who&rsquo;s on it?&rdquo;</span></p>
+    </section>
+    <section class="stop burg lb" data-stop="3">
+      <h2><span class="ln hv">Miscommunication.</span> <span class="ln hl"><span class="key">Missed communication.</span></span></h2>
+      <p class="ln s2">Every founder pays for both.</p>
+    </section>
+    <section class="stop burg lb" data-stop="4">
+      <h2><span class="ln hv">It&rsquo;s 9:40&nbsp;pm.</span> <span class="ln hl"><span class="key">You&rsquo;re still chasing updates.</span></span></h2>
+    </section>
+    <section class="stop burg lb" data-stop="5">
+      <h2><span class="ln hv">Your company doesn&rsquo;t have to fit</span> <span class="ln hl">inside <span class="key">their software.</span></span></h2>
+    </section>
+    <section class="stop burg la" data-stop="6">
+      <h2><span class="ln"><span class="hl">Say it to</span> <span class="hv key">Dex.</span></span></h2>
+      <p class="ln s2">Your Decision Executive. It learns how you work.</p>
+      <p class="ln lab">English · <span lang="hi" class="hi">हिन्दी</span> · <span lang="ta" class="ta">தமிழ்</span></p>
+    </section>
+    <section class="stop silver la" data-stop="7">
+      <h2><span class="ln hv">Shaped around you.</span> <span class="ln hl">This is <span class="key">DecisionOS.</span></span></h2>
+    </section>
+    <section class="stop silver la" data-stop="8">
+      <h2><span class="ln hv">Your rules.</span> <span class="ln hl"><span class="key au">Your exceptions.</span></span></h2>
+      <p class="ln s2">Dex follows how your team already works.</p>
+      <div class="ln ctl rules" role="group" aria-label="Pick a team's rule for discounts">
+        <p class="ctl-lab">Two teams. Two rules for a discount.</p>
+        <button type="button" class="chip on" data-rule="0" aria-pressed="true">Team approves up to 5%</button>
+        <button type="button" class="chip" data-rule="1" aria-pressed="false">Finance reviews every one</button>
+      </div>
+    </section>
+    <section class="stop silver la" data-stop="9">
+      <h2><span class="ln hv">You set the intent.</span> <span class="ln hl"><span class="key">Dex carries it out.</span></span></h2>
+      <p class="ln s2">Within the limits you&rsquo;ve agreed.</p>
+    </section>
+    <section class="stop gold la" data-stop="10">
+      <h2><span class="ln hv">Hand over more,</span> <em class="ln hl"><span class="key">as trust grows.</span></em></h2>
+      <div class="ln ctl dial">
+        <p class="ctl-lab">How much Dex runs on its own</p>
+        <div class="dial-track"><i class="dial-fill"></i><input type="range" id="trust" min="1" max="5" step="1" value="3" aria-label="How much Dex runs on its own" aria-valuetext="Assist"></div>
+        <ol class="dial-names"><li>Digitise</li><li>Understand</li><li class="on">Assist</li><li>Execute</li><li>Learn</li></ol>
+      </div>
+      <p class="ln s2 dial-say" id="trust-say" aria-live="polite">Dex drafts. You approve.</p>
+    </section>
+    <section class="stop green la" data-stop="11">
+      <h2><span class="ln"><span class="hl">Step away.</span> <em class="hl key">It runs your way.</em></span></h2>
+      <p class="ln s2">The team carries on, and knows why.</p>
+    </section>
+  </div>
+
+  <div id="end" class="green">
+    <span class="end-mark" aria-hidden="true"></span>
+    <p class="end-time" aria-hidden="true">9:40 pm · All clear</p>
+    <p class="end-h">Effortlessly organized. <span class="nb">Even when you&rsquo;re away.</span></p>
+    <p class="end-sub">DecisionOS &middot; the autonomous business operating system</p>
+    <div class="btns">
+      <a class="btn btn-main" href="https://www.decisionos.biz/signup" data-cta="signup">Start with your company</a>
+      <a class="btn btn-line" href="#" data-cta="sample">Try a sample company</a>
+    </div>
+    <p class="fine">It begins with one conversation.</p>
+  </div>
+
+  <div id="tags" aria-hidden="true"></div>
+  <p id="cue" aria-hidden="true">Scroll</p>
+  <nav class="rail" aria-hidden="true"><i class="rail-fill"></i><b></b><b></b><b></b><b></b><b></b><u class="rail-mark"></u></nav>
+  <a class="skip" href="#after" id="skip">Skip the story</a>
+</div>
+</div>
+</main>
+
+<section id="after" aria-labelledby="evo-h">
+  <div id="evo" class="evo">
+    <h2 id="evo-h" class="evo-h">Every company evolves.</h2>
+    <p class="evo-q">Where is yours today?</p>
+    <div class="evo-row" role="group" aria-label="Pick where your company is today"><i class="evo-ground" aria-hidden="true"></i></div>
+    <p class="evo-say" aria-live="polite">Pick a stage. Dex takes it from there.</p>
+    <div class="btns">
+      <a class="btn btn-main" href="https://www.decisionos.biz/signup" data-cta="signup-evo">Start with your company</a>
+      <a class="btn btn-line" href="#" data-cta="sample-evo">Try a sample company</a>
+    </div>
+  </div>
+  <h2 id="after-h" class="qa-h">Questions owners ask</h2>
+  <div class="qa">
+    <details><summary>Do I have to change how I work?</summary><p>No. You tell Dex how your company works today: your teams, your steps, your approvals. DecisionOS sets itself up around that. You can change anything later, by hand or by telling Dex.</p></details>
+    <details><summary>Will my staff use it?</summary><p>They see only their own work, in big type, in their own language. Most of what they do is a tap, a photo or a voice note.</p></details>
+    <details><summary>We already have an ERP and a task app. Why this?</summary><p>Keep them. They record what happened. DecisionOS keeps why it was decided, who agreed and what has changed since, and brings it back when it matters. Nobody types the same update twice.</p></details>
+    <details><summary>How much does Dex do on its own?</summary><p>As much as you allow, and no more. Start with Dex keeping the record and following up. Hand it more as your confidence grows. Anything your team agreed needs your judgment still comes to you.</p></details>
+    <details><summary>What if Dex gets something wrong?</summary><p>Nothing Dex drafts is created until someone approves it, and you can change every detail first. Anything it did can be undone for 7 days.</p></details>
+    <details><summary>Which languages?</summary><p>English, Hindi and Tamil throughout, including everyday mixed speech. The first conversation with Dex can also be held in Telugu and Malayalam.</p></details>
+    <details><summary>Can staff see the money?</summary><p>Only if you allow it. Each person&rsquo;s access is a set of plain switches you control. Teammates can see each other&rsquo;s tasks, but not each other&rsquo;s numbers.</p></details>
+  </div>
+  <footer>
+    <span class="brand"><span class="logo" role="img" aria-label="DecisionOS"></span></span>
+    <span>Effortlessly organized. Even when you&rsquo;re away.</span>
+    <span><a href="#">Privacy</a> · <a href="#">Terms</a></span>
+  </footer>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script>
+  /* Links that have nowhere to go yet stay put. */
+  [].forEach.call(document.querySelectorAll('[data-cta][href="#"], #after footer a[href="#"]'), function (a) { a.addEventListener("click", function (e) { e.preventDefault(); }); });
+  /* If the film cannot start (old browser, a file that never arrives), the page becomes the calm read instead of an empty stage. */
+  window.storyCalm = function () { document.documentElement.className = "js read"; };
+  setTimeout(function () { if (document.documentElement.classList.contains("film") && !(window.Story && Story.started)) storyCalm(); }, 20000);
+</script>
+<script src="js/evo.js?v=5.3" defer></script>
+<script nomodule>storyCalm();</script>
+<script type="module">
+  /* The 3D library comes first, then the story's own files one after another. A file that does not
+     arrive is asked for again; if it still does not, the page becomes the calm read. */
+  if (document.documentElement.classList.contains("film")) {
+    const A = "three/addons/";
+    Promise.all([
+      import("three"), import(A + "postprocessing/EffectComposer.js"), import(A + "postprocessing/RenderPass.js"), import(A + "postprocessing/UnrealBloomPass.js"),
+      import(A + "postprocessing/OutputPass.js"), import(A + "loaders/SVGLoader.js"), import(A + "environments/RoomEnvironment.js"), import(A + "postprocessing/ShaderPass.js"),
+    ]).then(function (m) {
+      window.THREE = m[0];
+      window.THREEX = { EffectComposer: m[1].EffectComposer, RenderPass: m[2].RenderPass, UnrealBloomPass: m[3].UnrealBloomPass, OutputPass: m[4].OutputPass, SVGLoader: m[5].SVGLoader, RoomEnvironment: m[6].RoomEnvironment, ShaderPass: m[7].ShaderPass };
+      const files = ["vendor/dex-mascot.js", "js/world.js", "js/cast.js", "js/stops-a.js", "js/stops-b.js", "js/stops-c.js", "js/scroll.js", "js/main.js"];
+      let i = 0, tries = 0; const V = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? Date.now() : "5.0"; // on this machine every load is fresh
+      (function next() {
+        if (i >= files.length) return;
+        const s = document.createElement("script");
+        s.src = files[i] + "?v=" + V + (tries ? "&again=" + tries : "");
+        s.onload = function () { i++; tries = 0; next(); };
+        s.onerror = function () { s.remove(); if (++tries <= 3) setTimeout(next, 200 * tries); else storyCalm(); };
+        document.body.appendChild(s);
+      })();
+    }).catch(function () { storyCalm(); });
+  }
+</script>
+</body>
+</html>

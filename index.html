@@ -3,123 +3,303 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DecisionOS: Speak the decision. We run the company.</title>
-<meta name="description" content="The AI operating system that remembers every decision, organises every task, and executes the way your business actually runs.">
+<title>DecisionOS: Become effortlessly organized.</title>
+<meta name="description" content="Become effortlessly organized. DecisionOS is the autonomous business operating system: Dex, your Decision Executive, turns what you say into owned work and follows up your way, even when you&rsquo;re away.">
+<meta name="theme-color" content="#FBF7EB">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23081630'/%3E%3Cg transform='translate(3.2 12.4) scale(.0391)'%3E%3Cpath fill='%23fff' transform='translate(-295 -329)' d='M424.45 355.95A100.3 100.3 0 0 0 569.55 355.95A72.5 72.5 0 0 1 674.45 355.95A100.3 100.3 0 0 0 819.55 355.95A72.5 72.5 0 1 1 819.55 456.05A100.3 100.3 0 0 0 674.45 456.05A72.5 72.5 0 0 1 569.55 456.05A100.3 100.3 0 0 0 424.45 456.05A72.5 72.5 0 1 1 424.45 355.95Z'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=44">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Nunito+Sans:opsz,wght@6..12,300;6..12,400;6..12,500;6..12,600;6..12,700&family=Hanken+Grotesk:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/product.css?v=5">
+<link rel="stylesheet" href="vendor/dex-mascot.css?v=1">
+<link rel="stylesheet" href="css/styles.css?v=342">
 </head>
 <body>
 
-<a class="skip-link" href="#main">Skip to content</a>
+<!-- Icon sprite: one stroke family, referenced everywhere with <use>. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+  <symbol id="i-chev-d" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-arrow-l" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.5L3.5 20.5l1.1-4.8A8.5 8.5 0 1 1 21 12z"/></symbol>
+  <symbol id="i-type" viewBox="0 0 24 24"><path d="M4 7V5h16v2M12 5v14M9 19h6"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+  <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="8" r="2.5"/><path d="M6 8.5v7M18 10.5c0 4-5.5 3.5-10 6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-5-6.7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><path d="m21 11.5-8.7 8.7a5.5 5.5 0 0 1-7.8-7.8l8.7-8.7a3.7 3.7 0 0 1 5.2 5.2L9.7 17.6a1.8 1.8 0 0 1-2.6-2.6l8-8"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+  <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18" cy="12" r="1.2"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3c.6 4.6 2.4 6.4 7 7-4.6.6-6.4 2.4-7 7-.6-4.6-2.4-6.4-7-7 4.6-.6 6.4-2.4 7-7z"/></symbol>
+  <symbol id="p-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></symbol>
+  <symbol id="p-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="1.5"/><path d="M4 9.5h16M8 3v4M16 3v4"/></symbol>
+  <symbol id="p-trend" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-8M15 7h6v6"/></symbol>
+  <symbol id="p-keys" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="M7 10h.01M11 10h.01M15 10h.01M17 14H7"/></symbol>
+  <symbol id="p-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 13V9M9.5 2.5h5"/></symbol>
+  <symbol id="p-coins" viewBox="0 0 24 24"><circle cx="16" cy="9" r="4.5"/><path d="M2.5 15.5H6l3 2.5h5.5a1.5 1.5 0 0 0 0-3H11M6 15.5c1.8-1.6 3.6-2.2 5.5-1.6l3 .9M2.5 13v8"/></symbol>
+  <symbol id="p-receipt" viewBox="0 0 24 24"><path d="M5 3.5v17l2.5-1.5 2.3 1.5 2.2-1.5 2.2 1.5 2.3-1.5 2.5 1.5v-17zM8.5 9h7M8.5 13h7"/></symbol>
+  <symbol id="p-out" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="k-cc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.6-4.8"/></symbol>
+  <symbol id="k-repeat" viewBox="0 0 24 24"><path d="M4 12a7 7 0 0 1 12.2-4.7L19 10M20 12a7 7 0 0 1-12.2 4.7L5 14"/><path d="M19 4.5V10h-5.5M5 19.5V14h5.5"/></symbol>
+  <symbol id="k-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h12l-2.5 4.5L17 13H5"/></symbol>
+  <symbol id="k-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="k-ur" viewBox="0 0 24 24"><path d="M7 17 17 7M8.5 7H17v8.5"/></symbol>
+  <symbol id="k-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></symbol>
+  <symbol id="k-checksq" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+  <symbol id="k-list" viewBox="0 0 24 24"><path d="m3.5 6 1.5 1.5L7.8 4.7M3.5 12l1.5 1.5 2.8-2.8M3.5 18l1.5 1.5 2.8-2.8M11 6h9.5M11 12h9.5M11 18h9.5"/></symbol>
+  <symbol id="k-wa" viewBox="0 0 24 24"><path d="M3.8 20.2 5 16.1A8.5 8.5 0 1 1 8 19z"/><path d="M9 8.6c.3 3.3 3 6.1 6.4 6.4l1.1-1.6-2-1-1 .8a4 4 0 0 1-2-2l.8-1-1-2z"/></symbol>
+  <symbol id="k-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="k-books" viewBox="0 0 24 24"><path d="M4 4h4.5v16H4zM8.5 4H13v16H8.5zM14 5.2l4-1 3 15.6-4 1z"/></symbol>
+  <symbol id="k-pencil" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></symbol>
+  <symbol id="k-hand" viewBox="0 0 24 24"><path d="M8.5 13V6a1.5 1.5 0 0 1 3 0v5M11.5 10.5V4.5a1.5 1.5 0 0 1 3 0v6M14.5 10.5V6a1.5 1.5 0 0 1 3 0v8a7 7 0 0 1-7 7 6.5 6.5 0 0 1-5.6-3.2L3.2 15a1.5 1.5 0 0 1 2.6-1.5l2.7 3"/></symbol>
+  <symbol id="k-path" viewBox="0 0 24 24"><circle cx="5.5" cy="18.5" r="2"/><circle cx="18.5" cy="5.5" r="2"/><path d="M7.5 18.5H16a3.2 3.2 0 0 0 0-6.4H8a3.2 3.2 0 0 1 0-6.6h8.5"/></symbol>
+  <symbol id="k-rocket" viewBox="0 0 24 24"><path d="M12 2.5c3.3 2.2 5 5.8 5 10.5l-2 3H9l-2-3c0-4.7 1.7-8.3 5-10.5z"/><circle cx="12" cy="10" r="2"/><path d="m9 16-2.5 4.5M15 16l2.5 4.5M12 17v4"/></symbol>
+  <symbol id="k-sun" viewBox="0 0 24 24"><path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 8V4.5M5.6 11 3.5 9M18.4 11l2.1-2M7 21h10"/></symbol>
+  <symbol id="k-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></symbol>
+  <symbol id="k-flow" viewBox="0 0 24 24"><circle cx="6" cy="17.5" r="2.5"/><path d="M8.5 17.5H14a4 4 0 0 0 4-4V5M15 8l3-3 3 3"/></symbol>
+  <symbol id="k-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
+  <symbol id="k-reload" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7L20 8.5M20 3.5v5h-5"/></symbol>
+  <symbol id="k-mark" viewBox="0 0 24 24"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/></symbol>
+  <symbol id="k-pin" viewBox="0 0 24 24"><path d="M9 3.5h6l-1 6 4 3.5H6l4-3.5zM12 13v8"/></symbol>
+  <symbol id="k-down" viewBox="0 0 24 24"><path d="M12 3.5v12M7 10.5l5 5 5-5M4.5 20h15"/></symbol>
+  <symbol id="k-swap" viewBox="0 0 24 24"><path d="M4 8h16M16 4l4 4-4 4M20 16H4M8 12l-4 4 4 4"/></symbol>
+  <symbol id="k-scales" viewBox="0 0 24 24"><path d="M12 4v16M8 20h8M5 7.5h14M5 7.5 2.5 14a2.6 2.6 0 0 0 5 0zM19 7.5 16.5 14a2.6 2.6 0 0 0 5 0z"/></symbol>
+  <symbol id="k-chat-x" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 10.5h7"/></symbol>
+  <symbol id="k-xc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></symbol>
+  <symbol id="k-cam" viewBox="0 0 24 24"><path d="M4 8h3.5l2-3h5l2 3H20v11H4z"/><circle cx="12" cy="13.2" r="3.4"/></symbol>
+  <symbol id="k-build" viewBox="0 0 24 24"><path d="M3 21h18M5 21V5l7-2v18M12 8h7v13M8 8v.01M8 12v.01M8 16v.01M15.5 12v.01M15.5 16v.01"/></symbol>
+  <symbol id="k-kanban" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M9 4v11M15 4v7"/></symbol>
+  </svg>
+
+<!-- Film grain, shared by every atmospheric band. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0"/></filter>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
 
 <!-- ============ NAV ============ -->
-<header class="site-header" id="site-header">
-  <div class="header-pill">
-    <a href="#top" class="logo"><img src="assets/img/logo.png" alt="DecisionOS"></a>
-    <nav class="main-nav" aria-label="Primary">
-      <a href="#problem">The Problem</a>
-      <a href="#whats-inside">Who It&rsquo;s For</a>
-      <a href="#how-it-works">How It Works</a>
-      <a href="#roadmap">The Brain</a>
-      <a href="#early-access">Pricing</a>
-      <a href="#faq">FAQ</a>
+<header class="nav is-over-dark" id="nav">
+  <div class="nav-row">
+    <a href="#top" class="brand" aria-label="DecisionOS home">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-word">Decision<span>OS</span></span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary">
+      <div class="nav-item has-menu">
+        <button class="nav-link" type="button" aria-expanded="false" aria-controls="menu-product" id="menu-product-btn">Product <svg class="ic ic-sm"><use href="#i-chev-d"/></svg></button>
+        <div class="mega" id="menu-product" role="menu" aria-labelledby="menu-product-btn">
+          <div class="mega-grid">
+            <a class="mega-link" href="guide/#desk" role="menuitem"><b>Decision Desk</b><small>Your score and what needs you</small></a>
+            <a class="mega-link" href="guide/#decide" role="menuitem"><b>Dex</b><small>Slide right to decide, left to ask</small></a>
+            <a class="mega-link" href="guide/#my-work" role="menuitem"><b>My Work</b><small>Tasks with proof of work</small></a>
+            <a class="mega-link" href="guide/#approvals" role="menuitem"><b>Approvals &amp; Leave</b><small>Sign off in one place</small></a>
+            <a class="mega-link" href="guide/#workflows" role="menuitem"><b>Workflows</b><small>Procurement, distribution, production</small></a>
+            <a class="mega-link" href="guide/#money" role="menuitem"><b>Money</b><small>Bills read for you, GST invoices</small></a>
+            <a class="mega-link" href="guide/#crm" role="menuitem"><b>Customers &amp; suppliers</b><small>Who owes what, open complaints</small></a>
+            <a class="mega-link" href="guide/#brain" role="menuitem"><b>Company Brain</b><small>SOPs and price lists Dex reads</small></a>
+          </div>
+          <div class="mega-side">
+            <p class="label">How much Dex runs</p>
+            <ul class="mega-status">
+              <li><i class="dot dot-live"></i>Record <em>Live</em></li>
+              <li><i class="dot dot-live"></i>Understand <em>Live</em></li>
+              <li><i class="dot dot-live"></i>Assist <em>Live</em></li>
+              <li><i class="dot"></i>Act <em>Next</em></li>
+              <li><i class="dot"></i>Learn <em>Next</em></li>
+            </ul>
+            <a class="text-link" href="guide/">Read the user guide <svg class="ic ic-sm"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <a class="nav-link" href="#how">How it works</a>
+      <a class="nav-link" href="#setup">Your way</a>
+      <a class="nav-link" href="#team">For your team</a>
+      <a class="nav-link" href="#trust">Autonomy</a>
+      <a class="nav-link" href="#faq">FAQ</a>
     </nav>
-    <a href="#early-access" class="btn btn-primary btn-sm nav-cta">Request Early Access</a>
-    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
+
+    <div class="nav-actions">
+      <a class="pill pill-ghost pill-sm" href="https://www.decisionos.biz/login">Log in</a>
+      <a class="pill pill-sand pill-sm nav-guide" href="guide/">User guide</a>
+      <a class="pill pill-lime pill-sm" href="https://www.decisionos.biz/signup">Start free <svg class="ic ic-xs"><use href="#i-arrow"/></svg></a>
+    </div>
+    <button class="nav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" id="burger"><svg class="ic"><use href="#i-menu"/></svg></button>
   </div>
-  <div class="mobile-nav" id="mobile-nav">
-    <a href="#problem">The Problem</a>
-    <a href="#whats-inside">Who It&rsquo;s For</a>
-    <a href="#how-it-works">How It Works</a>
-    <a href="#roadmap">The Brain</a>
-    <a href="#early-access">Pricing</a>
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <a href="#how">How it works</a>
+    <a href="#setup">Your way</a>
+    <a href="#team">For your team</a>
+    <a href="#brain">Company Brain</a>
+    <a href="#trust">Autonomy</a>
     <a href="#faq">FAQ</a>
-    <a href="#early-access" class="btn btn-primary btn-sm" style="margin-top:8px;">Request Early Access</a>
+    <a href="https://www.decisionos.biz/login">Log in</a>
+    <a class="pill pill-lime" href="https://www.decisionos.biz/signup">Start free <svg class="ic ic-xs"><use href="#i-arrow"/></svg></a>
   </div>
 </header>
 
 <main id="main">
 
 <!-- ============ HERO ============ -->
-<div class="pin-scope">
-<section class="hero" id="top">
-  <div class="hero-media">
-    <img class="hero-photo" src="assets/img/hero-photo.jpg" alt="" aria-hidden="true">
-    <div class="hero-scrim"></div>
-  </div>
-  <div class="wrap hero-content">
+<section class="hero atmo atmo-dusk" id="top">
+  <div class="atmo-grain" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow reveal">The operating brain for founder-led businesses</p>
-      <h1 class="hero-title reveal" style="--d:.08s">Get dangerously<br>organised.<em>Without hiring a single manager.</em></h1>
-      <div class="reveal" style="--d:.16s">
-        <a href="#early-access" class="btn btn-primary btn-lg">Request Early Access <span aria-hidden="true">→</span></a>
-      </div>
-      <img class="hero-logo reveal" style="--d:.26s" src="assets/img/logo.png" alt="DecisionOS">
-    </div>
-  </div>
-  <a href="#problem" class="scroll-cue" aria-label="Scroll to next section"><span></span></a>
-</section>
-
-<!-- ============ 02 · THE FOUNDER PROBLEM ============ -->
-<section class="section lap-next" id="problem">
-  <div class="grid-bg" data-parallax="grid" aria-hidden="true"></div>
-  <div class="wrap">
-    <div class="panel" data-parallax="panel">
-      <div class="panel-head">
-        <h2 class="s-title">Your business lives inside your head.<br>That&rsquo;s <em>the risk</em>.</h2>
-        <p class="s-lead">Every growing company runs on the founder&rsquo;s memory. A decision in a corridor. An approval over WhatsApp. A bill on someone&rsquo;s phone. It works, until it doesn&rsquo;t.</p>
-      </div>
-
-      <div class="problem-cards">
-        <article class="problem-card">
-          <h3>Decisions evaporate</h3>
-          <p>Said once, forgotten by Friday. No owner, no due date, no trace.</p>
-        </article>
-        <article class="problem-card">
-          <h3>Work scatters</h3>
-          <p>Tasks live across WhatsApp, notebooks, calls and spreadsheets. Nowhere and everywhere.</p>
-        </article>
-        <article class="problem-card">
-          <h3>Nothing is provable</h3>
-          <p>&ldquo;I told him to do it.&rdquo; &ldquo;It&rsquo;s done.&rdquo; Neither can be checked.</p>
-        </article>
-        <article class="problem-card">
-          <h3>You are the bottleneck</h3>
-          <p>Every follow-up, approval and &ldquo;what&rsquo;s the status&rdquo; routes back to you.</p>
-        </article>
-        <article class="problem-card">
-          <h3>Memory walks out the door</h3>
-          <p>When a key person leaves, the context leaves with them.</p>
-        </article>
-      </div>
-
-      <div class="compare-stack">
-        <div class="compare-card compare-old">
-          <p class="compare-label">The old way</p>
-          <p>Founder remembers → tells someone → hopes it happens → chases → repeats.</p>
-        </div>
-        <div class="compare-card compare-new">
-          <p class="compare-label">The DecisionOS way</p>
-          <p>Founder speaks → AI captures, assigns, tracks, chases, and remembers it forever.</p>
-        </div>
+      <p class="hero-eyebrow reveal">The autonomous business operating system</p>
+      <h1 class="h-display reveal">Become <em>effortlessly</em><br>organized.</h1>
+      <div class="cta-row reveal">
+        <a class="pill pill-lime pill-xl" href="story/">See how it works <svg class="ic ic-sm"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
+
+    <!-- The real Decision Desk (karma-redesign), coded at its native 1400px canvas and scaled to fit. -->
+    <div class="hero-window reveal" id="desk-frame" aria-label="The DecisionOS Desk, the home screen of the app">
+      <div class="dk" id="desk" aria-hidden="true">
+        <div class="dk-bg"><i class="dk-glow-a"></i><i class="dk-glow-b"></i><i class="dk-dots"></i><i class="dk-fade"></i></div>
+
+        <header class="dk-head">
+          <div class="dk-brand"><b>Decision<span>OS</span></b><i>|</i><em>Sharma Textiles Pvt Ltd</em></div>
+          <nav class="dk-nav">
+            <svg class="dk-shelf" viewBox="485 0 1195 126" preserveAspectRatio="none"><defs><linearGradient id="dk-ink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d3d3d"/><stop offset="1" stop-color="#0f0f0f"/></linearGradient></defs><path d="M485.5 0 H1680 V2 C1583.1 2 1603.9 107 1507 107 H658.5 C561.6 107 582.4 2 485.5 2 Z" fill="url(#dk-ink)"/></svg>
+            <span class="is-on">Desk</span><span>Workspace</span><span>Ops</span><span>CRM</span><span>Team</span><span>Dex</span><span>Finance<i>2</i></span>
+          </nav>
+          <div class="dk-tools">
+            <span class="dk-ring"><svg class="ic"><use href="#p-globe"/></svg></span>
+            <span class="dk-ring"><svg class="ic"><use href="#p-cal"/></svg></span>
+            <span class="dk-ring"><svg class="ic"><use href="#i-bell"/></svg><i>3</i></span>
+            <span class="dk-me"><span class="dk-av">R</span><span><b>Rajesh Sharma</b><small>Owner</small></span></span>
+          </div>
+        </header>
+
+        <div class="dk-body">
+          <section class="dk-hero">
+            <div class="dk-left">
+              <h3 class="dk-greet"><span>Good morning,</span><b>Rajesh.</b></h3>
+              <div class="dk-score">
+                <div>
+                  <div class="dk-scope"><i class="dk-thumb"></i><span class="is-on">Company</span><span>You</span></div>
+                  <p class="dk-delta"><svg class="ic"><use href="#p-trend"/></svg>+4 pts</p>
+                  <p class="dk-label">Operating score <svg class="ic"><use href="#i-chev-r"/></svg></p>
+                  <p class="dk-num"><b data-count="59">59</b><span>/ 100</span></p>
+                </div>
+                <svg class="dk-gauge" viewBox="0 0 206 111">
+                  <path d="M10 103 A93 93 0 0 1 196 103" fill="none" stroke="currentColor" stroke-width="1" opacity=".14" stroke-linecap="round"/>
+                  <path class="dk-gauge-arc" d="M10 103 A93 93 0 0 1 196 103" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="59 200"/>
+                  <g class="dk-needle"><line x1="111" y1="103" x2="200" y2="103" stroke="currentColor" stroke-width="1"/><circle cx="200" cy="103" r="2.5" fill="currentColor"/></g>
+                  <circle cx="103" cy="103" r="2.5" fill="currentColor" opacity=".6"/>
+                </svg>
+              </div>
+              <div class="dk-well">
+                <div class="dk-ripple"><i></i><i></i><i></i></div>
+                <span class="dk-mic"><svg class="ic"><use href="#i-mic"/></svg></span>
+                <div class="dk-floor">
+                  <span class="dk-pop"><svg class="ic"><use href="#i-clip"/></svg></span>
+                  <span class="dk-floor-txt"><b>Dex</b>Tell Dex what you decided.</span>
+                  <span class="dk-pop"><svg class="ic"><use href="#p-keys"/></svg></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="dk-kpis">
+              <div class="dk-tile">
+                <div class="dk-tile-top"><span class="dk-chip"><svg class="ic"><use href="#p-timer"/></svg><i class="dk-dot"></i></span><span class="dk-go"><svg class="ic"><use href="#i-arrow"/></svg></span></div>
+                <p class="dk-tile-label">Delayed</p><p class="dk-note">Most with Production · 5</p>
+                <div class="dk-tile-foot"><b class="dk-big dk-urgent">5</b><span class="dk-bars"><i></i><i></i><i></i></span></div>
+              </div>
+              <div class="dk-tile">
+                <div class="dk-tile-top"><span class="dk-chip"><svg class="ic"><use href="#i-chat"/></svg></span><span class="dk-go"><svg class="ic"><use href="#i-arrow"/></svg></span></div>
+                <p class="dk-tile-label">Complaints</p>
+                <div class="dk-tile-foot"><b class="dk-big">0</b><span class="dk-cdots"><i></i><i></i><i></i><i></i><i></i></span></div>
+              </div>
+              <div class="dk-tile">
+                <div class="dk-tile-top"><span class="dk-chip"><svg class="ic"><use href="#p-coins"/></svg></span><span class="dk-go"><svg class="ic"><use href="#i-arrow"/></svg></span></div>
+                <p class="dk-tile-label">To collect</p><p class="dk-note">₹62K came in yesterday</p>
+                <div class="dk-tile-foot"><b class="dk-big"><small>₹</small>4.2<small class="sfx">L</small></b></div>
+              </div>
+              <div class="dk-tile dk-wf">
+                <div class="dk-wf-l">
+                  <span class="dk-chip"><svg class="ic"><use href="#i-route"/></svg><i class="dk-dot"></i></span>
+                  <p class="dk-tile-label">Workflows — need attention</p>
+                  <p class="dk-risk">1 card forecast to miss its target date</p>
+                  <div class="dk-wf-foot">
+                    <b class="dk-big">6<small class="of">/ 11</small></b>
+                    <span class="dk-split"><span class="dk-splitbar"><i style="flex:3;background:#171717"></i><i style="flex:2;background:#FBBF24"></i><i style="flex:1;background:#FF5100"></i></span><small>3 you · 2 stuck · 1 late</small></span>
+                  </div>
+                </div>
+                <i class="dk-rule"></i>
+                <div class="dk-wf-r">
+                  <p class="dk-next">Next up <em>Stuck 3d</em></p>
+                  <p class="dk-wf-title">Velan Exports — 2,000 m</p>
+                  <p class="dk-note">Quality &amp; Finishing · 6 working days left</p>
+                </div>
+                <span class="dk-inkpill">Open in Workflows <svg class="ic"><use href="#i-arrow"/></svg></span>
+              </div>
+              <div class="dk-tile">
+                <div class="dk-tile-top"><span class="dk-chip"><svg class="ic"><use href="#p-receipt"/></svg></span><span class="dk-go"><svg class="ic"><use href="#i-arrow"/></svg></span></div>
+                <p class="dk-tile-label">Spend, this month</p>
+                <div class="dk-tile-foot"><b class="dk-big"><small>₹</small>1.8<small class="sfx">L</small></b><svg class="dk-spark" viewBox="0 0 72 24"><path d="M1 18 L12 15 L22 17 L32 10 L42 12 L52 6 L62 9 L71 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="dk-board">
+            <div class="dk-col">
+              <p class="dk-col-head"><i style="background:#F69928"></i>Decisions <em>2</em><small>newest first</small></p>
+              <div class="dk-row"><span><b>Hire a dispatch coordinator</b><small>Raised by you · You decide · Waiting 5 days · Unblocks 1 task</small></span><span class="dk-open"><svg class="ic"><use href="#p-out"/></svg></span></div>
+              <div class="dk-row dk-row-med"><span><b>Chennai freight rate +8%</b><small>Raised by Meena · You decide · Waiting 1 day</small></span><span class="dk-open"><svg class="ic"><use href="#p-out"/></svg></span></div>
+            </div>
+            <div class="dk-col">
+              <p class="dk-col-head"><i style="background:#699047"></i>Approvals <em>2</em></p>
+              <div class="dk-row"><span><b>PO #221 — Cotton yarn (2 tonnes)</b><small>Card · Requested · 5 days</small></span><span class="dk-amt">₹2,40,000</span><span class="dk-open"><svg class="ic"><use href="#p-out"/></svg></span></div>
+              <div class="dk-row"><span><b>Priya · Leave, 4 days</b><small>Priya Nair · 1 day</small></span><span class="dk-open"><svg class="ic"><use href="#p-out"/></svg></span></div>
+            </div>
+            <div class="dk-col dk-stack">
+              <div class="dk-scard" style="--h:210 55% 50%"><span><b><i></i>Today <em>3</em></b><small>Due today<span> · 1 overdue</span></small></span><svg class="ic"><use href="#i-chev-r"/></svg></div>
+              <div class="dk-scard" style="--h:6 78% 52%"><span><b><i></i>Slipping <em>2</em></b><small>Delhi dispatch<span> · 2 days</span></small></span><svg class="ic"><use href="#i-chev-r"/></svg></div>
+              <div class="dk-scard" style="--h:36 18% 48%"><span><b><i></i>Requests <em>1</em></b><small>Sample swatches<span> · Sales</span></small></span><svg class="ic"><use href="#i-chev-r"/></svg></div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap channels">
+    <p class="channels-label">Works with the channels your team already uses</p>
+    <ul class="channel-row">
+      <li><svg class="ic"><use href="#i-mic"/></svg>Voice notes</li>
+      <li><svg class="ic"><use href="#i-chat"/></svg>WhatsApp</li>
+      <li><svg class="ic"><use href="#i-type"/></svg>Text</li>
+      <li><svg class="ic"><use href="#i-image"/></svg>Photos</li>
+      <li><svg class="ic"><use href="#i-file"/></svg>PDFs</li>
+      <li><svg class="ic"><use href="#i-table"/></svg>Spreadsheets</li>
+    </ul>
   </div>
 </section>
-</div><!-- /pin-scope -->
 
-<!-- ============ 06 · BUSINESS AT SCALE ============ -->
-<section class="section flow-section lap-close" id="scale">
-  <div class="grid-bg" data-parallax="grid" aria-hidden="true"></div>
-  <div class="wrap">
-    <h2 class="s-title center">One founder. Hundreds of moving parts.</h2>
-
-    <div class="flow-stage" aria-hidden="true">
-      <!-- The unresolved pile the travelling items emerge from. -->
+<!-- ============ WHAT WAS SAID → WHAT IT BECAME ============ -->
+<section class="said" id="said">
+  <div class="flow-band">
+    <div class="wrap flow-head">
+      <p class="label">What was said <span>&rarr;</span> what it became</p>
+    </div>
+    <div class="flow-stage" id="flow-stage" aria-hidden="true">
       <div class="flow-noise">
         <span style="--ny:-150px;--nr:-7deg;--nx:4%;--nd:0s"></span>
         <span style="--ny:-70px;--nr:5deg;--nx:14%;--nd:-1.4s"></span>
@@ -130,695 +310,405 @@
         <span style="--ny:48px;--nr:-8deg;--nx:20%;--nd:-1.9s"></span>
         <span style="--ny:126px;--nr:6deg;--nx:24%;--nd:-3.1s"></span>
       </div>
-
+      <div class="flow-lane lane-raw"><div class="flow-track"></div></div>
+      <div class="flow-lane lane-done"><div class="flow-track"></div></div>
       <div class="flow-divider">
         <span class="fd-glow"></span>
-        <span class="fd-label">DecisionOS</span>
+        <span class="fd-label"><span class="brand-mark fd-mark" aria-hidden="true"></span><span class="brand-word fd-word">Decision<span>OS</span></span></span>
         <span class="fd-spark" style="--sd:0s"></span>
         <span class="fd-spark" style="--sd:-1.6s"></span>
         <span class="fd-spark" style="--sd:-3.2s"></span>
       </div>
+    </div>
+    <div class="wrap"><p class="label label-center">Clinics, kitchens, construction sites, jewellers, schools, factories and exporters</p></div>
+  </div>
+</section>
 
-            <div class="flow-lane lane-raw">
-      <div class="flow-track">
-        <div class="flow-item" style="--i:0;--y:-130px;--r:-6deg">
-          <span class="fi-raw">“tell Ravi to chase the Salem payment”</span>
-          <span class="fi-done"><b>Task</b> Chase Salem receivable · Ravi Kumar · Due Fri <i>✓</i></span>
-        </div>
-        <div class="flow-item" style="--i:1;--y:90px;--r:5deg">
-          <span class="fi-raw">“₹45,000 Gupta Traders??”</span>
-          <span class="fi-done"><b>Payment</b> Gupta Traders ₹45,000 · Finance · Due today <i>✓</i></span>
-        </div>
-        <div class="flow-item" style="--i:2;--y:-60px;--r:7deg">
-          <span class="fi-raw">photo of a bill, no caption</span>
-          <span class="fi-done"><b>Bill</b> AP-2291 read &amp; filed to ledger · Auto <i>✓</i></span>
-        </div>
-        <div class="flow-item" style="--i:3;--y:140px;--r:-4deg">
-          <span class="fi-raw">“delhi dispatch stuck”</span>
-          <span class="fi-done"><b>Escalation</b> Delhi dispatch · Meena · 2 days overdue <i>✓</i></span>
-        </div>
-        <div class="flow-item" style="--i:4;--y:-155px;--r:3deg">
-          <span class="fi-raw">“approve the freight rate na”</span>
-          <span class="fi-done"><b>Decision</b> Chennai freight +8% · Owner approved <i>✓</i></span>
-        </div>
-        <div class="flow-item" style="--i:5;--y:40px;--r:-8deg">
-          <span class="fi-raw">“chef says paneer supplier late again”</span>
-          <span class="fi-done"><b>Vendor flag</b> Paneer supplier · 3rd delay this month <i>✓</i></span>
-        </div>
-        <div class="flow-item" style="--i:6;--y:-95px;--r:6deg">
-          <span class="fi-raw">“reschedule the 4pm patients”</span>
-          <span class="fi-done"><b>Task</b> Move 6 appointments · Front desk · Today <i>✓</i></span>
-        </div>
-        <div class="flow-item" style="--i:7;--y:120px;--r:2deg">
-          <span class="fi-raw">“size 42 sold out in Coimbatore”</span>
-          <span class="fi-done"><b>Stock alert</b> Size 42 · Reorder raised to vendor <i>✓</i></span>
-        </div>
-        <div class="flow-item" style="--i:8;--y:-25px;--r:-7deg">
-          <span class="fi-raw">“site 3 cement short by 20 bags”</span>
-          <span class="fi-done"><b>Purchase order</b> Cement × 20 · Site 3 · Approved <i>✓</i></span>
-        </div>
-        <div class="flow-item" style="--i:9;--y:160px;--r:4deg">
-          <span class="fi-raw">“Priya wants leave next week”</span>
-          <span class="fi-done"><b>Leave</b> Priya · 4 days · Cover assigned <i>✓</i></span>
-        </div>
-        <div class="flow-item" style="--i:10;--y:-140px;--r:8deg">
-          <span class="fi-raw">“batch B-771 expiring soon?”</span>
-          <span class="fi-done"><b>Alert</b> Batch B-771 · Clear stock before 12 Oct <i>✓</i></span>
-        </div>
-        <div class="flow-item" style="--i:11;--y:65px;--r:-3deg">
-          <span class="fi-raw">“3 parents asked about fee refund”</span>
-          <span class="fi-done"><b>Ticket</b> Fee refund × 3 · Accounts · Due Mon <i>✓</i></span>
-        </div>
-        <div class="flow-item" style="--i:12;--y:-80px;--r:5deg">
-          <span class="fi-raw">“client wants the deck by tomorrow”</span>
-          <span class="fi-done"><b>Task</b> Client deck · Design · Due 10am tomorrow <i>✓</i></span>
-        </div>
-        <div class="flow-item" style="--i:13;--y:130px;--r:-6deg">
-          <span class="fi-raw">“machine 2 down since morning”</span>
-          <span class="fi-done"><b>Escalation</b> Machine 2 · Maintenance · 6 hrs lost <i>✓</i></span>
-        </div>
-        <div class="flow-item" style="--i:14;--y:-45px;--r:7deg">
-          <span class="fi-raw">“gold rate changed, update tags”</span>
-          <span class="fi-done"><b>Task</b> Reprice 240 tags · Store team · Today <i>✓</i></span>
-        </div>
-        <div class="flow-item" style="--i:15;--y:100px;--r:3deg">
-          <span class="fi-raw">“test drive booking for saturday”</span>
-          <span class="fi-done"><b>Booking</b> Test drive · Sat 11am · Confirmed <i>✓</i></span>
-        </div>
-        <div class="flow-item" style="--i:16;--y:-165px;--r:-5deg">
-          <span class="fi-raw">“buyer wants revised quote, Delhi flat”</span>
-          <span class="fi-done"><b>Quote</b> Delhi unit · ₹3,20,000 revision · Sent <i>✓</i></span>
-        </div>
-        <div class="flow-item" style="--i:17;--y:20px;--r:6deg">
-          <span class="fi-raw">“paper stock won’t cover next week”</span>
-          <span class="fi-done"><b>Purchase order</b> Art paper · Raised to vendor <i>✓</i></span>
-        </div>
-        <div class="flow-item" style="--i:18;--y:-110px;--r:-2deg">
-          <span class="fi-raw">“chamber 4 temp rising”</span>
-          <span class="fi-done"><b>Critical</b> Chamber 4 · Technician dispatched <i>✓</i></span>
-        </div>
-        <div class="flow-item" style="--i:19;--y:150px;--r:7deg">
-          <span class="fi-raw">“12 memberships expiring this month”</span>
-          <span class="fi-done"><b>Campaign</b> 12 renewals · Follow-ups scheduled <i>✓</i></span>
-        </div>
-        <div class="flow-item" style="--i:20;--y:-35px;--r:-8deg">
-          <span class="fi-raw">“customer complained about last invoice”</span>
-          <span class="fi-done"><b>Complaint</b> Invoice #4471 · Owner review <i>✓</i></span>
-        </div>
-        <div class="flow-item" style="--i:21;--y:75px;--r:4deg">
-          <span class="fi-raw">“500 plates for the 22nd”</span>
-          <span class="fi-done"><b>Order</b> 500 plates · 22 Nov · Kitchen notified <i>✓</i></span>
-        </div>
-        <div class="flow-item" style="--i:22;--y:-125px;--r:2deg">
-          <span class="fi-raw">“milk collection short at 2 routes”</span>
-          <span class="fi-done"><b>Alert</b> Routes 4 &amp; 7 · Field officer notified <i>✓</i></span>
-        </div>
-        <div class="flow-item" style="--i:23;--y:110px;--r:-6deg">
-          <span class="fi-raw">“buyer asking for shipping docs”</span>
-          <span class="fi-done"><b>Task</b> Export docs · Ship desk · Due today <i>✓</i></span>
+
+<!-- ============ HOW IT WORKS: one voice note, two ways ============ -->
+<section class="section bg-cream" id="how">
+  <div class="wrap">
+    <div class="split-head">
+      <div>
+        <p class="label">Meet Dex, your Decision Executive</p>
+        <h2 class="h-section reveal">Miscommunication. Missed communication. <span class="tail">Dex fixes both.</span></h2>
+      </div>
+      <p class="body-lg reveal">Every founder pays for both. Say it once, however it comes out. Dex turns it into work with an owner, a deadline and a trail, and follows up so nothing gets missed.</p>
+    </div>
+
+    <div class="twoways" id="twoways">
+      <div class="tw-cols tw-solo">
+        <div class="tw-col tw-before">
+          <p class="tw-quote"><span>The voice note</span>&ldquo;Please check the pending payment from ABC Company, remind the accounts team and update me by tomorrow.&rdquo;</p>
+          <p class="tw-k">Normally, you</p>
+          <ol>
+            <li>Listen to the voice note again</li>
+            <li>Work out what was meant</li>
+            <li>Decide who should do it</li>
+            <li>Chase accounts for an update</li>
+            <li>Check it was actually done</li>
+          </ol>
         </div>
       </div>
-      </div>
-      <div class="flow-lane lane-done">
-      <div class="flow-track">
-        <div class="flow-item" style="--i:0;--y:-130px;--r:-6deg">
-          <span class="fi-raw">“tell Ravi to chase the Salem payment”</span>
-          <span class="fi-done"><b>Task</b> Chase Salem receivable · Ravi Kumar · Due Fri <i>✓</i></span>
-        </div>
-        <div class="flow-item" style="--i:1;--y:90px;--r:5deg">
-          <span class="fi-raw">“₹45,000 Gupta Traders??”</span>
-          <span class="fi-done"><b>Payment</b> Gupta Traders ₹45,000 · Finance · Due today <i>✓</i></span>
-        </div>
-        <div class="flow-item" style="--i:2;--y:-60px;--r:7deg">
-          <span class="fi-raw">photo of a bill, no caption</span>
-          <span class="fi-done"><b>Bill</b> AP-2291 read &amp; filed to ledger · Auto <i>✓</i></span>
-        </div>
-        <div class="flow-item" style="--i:3;--y:140px;--r:-4deg">
-          <span class="fi-raw">“delhi dispatch stuck”</span>
-          <span class="fi-done"><b>Escalation</b> Delhi dispatch · Meena · 2 days overdue <i>✓</i></span>
-        </div>
-        <div class="flow-item" style="--i:4;--y:-155px;--r:3deg">
-          <span class="fi-raw">“approve the freight rate na”</span>
-          <span class="fi-done"><b>Decision</b> Chennai freight +8% · Owner approved <i>✓</i></span>
-        </div>
-        <div class="flow-item" style="--i:5;--y:40px;--r:-8deg">
-          <span class="fi-raw">“chef says paneer supplier late again”</span>
-          <span class="fi-done"><b>Vendor flag</b> Paneer supplier · 3rd delay this month <i>✓</i></span>
-        </div>
-        <div class="flow-item" style="--i:6;--y:-95px;--r:6deg">
-          <span class="fi-raw">“reschedule the 4pm patients”</span>
-          <span class="fi-done"><b>Task</b> Move 6 appointments · Front desk · Today <i>✓</i></span>
-        </div>
-        <div class="flow-item" style="--i:7;--y:120px;--r:2deg">
-          <span class="fi-raw">“size 42 sold out in Coimbatore”</span>
-          <span class="fi-done"><b>Stock alert</b> Size 42 · Reorder raised to vendor <i>✓</i></span>
-        </div>
-        <div class="flow-item" style="--i:8;--y:-25px;--r:-7deg">
-          <span class="fi-raw">“site 3 cement short by 20 bags”</span>
-          <span class="fi-done"><b>Purchase order</b> Cement × 20 · Site 3 · Approved <i>✓</i></span>
-        </div>
-        <div class="flow-item" style="--i:9;--y:160px;--r:4deg">
-          <span class="fi-raw">“Priya wants leave next week”</span>
-          <span class="fi-done"><b>Leave</b> Priya · 4 days · Cover assigned <i>✓</i></span>
-        </div>
-        <div class="flow-item" style="--i:10;--y:-140px;--r:8deg">
-          <span class="fi-raw">“batch B-771 expiring soon?”</span>
-          <span class="fi-done"><b>Alert</b> Batch B-771 · Clear stock before 12 Oct <i>✓</i></span>
-        </div>
-        <div class="flow-item" style="--i:11;--y:65px;--r:-3deg">
-          <span class="fi-raw">“3 parents asked about fee refund”</span>
-          <span class="fi-done"><b>Ticket</b> Fee refund × 3 · Accounts · Due Mon <i>✓</i></span>
-        </div>
-        <div class="flow-item" style="--i:12;--y:-80px;--r:5deg">
-          <span class="fi-raw">“client wants the deck by tomorrow”</span>
-          <span class="fi-done"><b>Task</b> Client deck · Design · Due 10am tomorrow <i>✓</i></span>
-        </div>
-        <div class="flow-item" style="--i:13;--y:130px;--r:-6deg">
-          <span class="fi-raw">“machine 2 down since morning”</span>
-          <span class="fi-done"><b>Escalation</b> Machine 2 · Maintenance · 6 hrs lost <i>✓</i></span>
-        </div>
-        <div class="flow-item" style="--i:14;--y:-45px;--r:7deg">
-          <span class="fi-raw">“gold rate changed, update tags”</span>
-          <span class="fi-done"><b>Task</b> Reprice 240 tags · Store team · Today <i>✓</i></span>
-        </div>
-        <div class="flow-item" style="--i:15;--y:100px;--r:3deg">
-          <span class="fi-raw">“test drive booking for saturday”</span>
-          <span class="fi-done"><b>Booking</b> Test drive · Sat 11am · Confirmed <i>✓</i></span>
-        </div>
-        <div class="flow-item" style="--i:16;--y:-165px;--r:-5deg">
-          <span class="fi-raw">“buyer wants revised quote, Delhi flat”</span>
-          <span class="fi-done"><b>Quote</b> Delhi unit · ₹3,20,000 revision · Sent <i>✓</i></span>
-        </div>
-        <div class="flow-item" style="--i:17;--y:20px;--r:6deg">
-          <span class="fi-raw">“paper stock won’t cover next week”</span>
-          <span class="fi-done"><b>Purchase order</b> Art paper · Raised to vendor <i>✓</i></span>
-        </div>
-        <div class="flow-item" style="--i:18;--y:-110px;--r:-2deg">
-          <span class="fi-raw">“chamber 4 temp rising”</span>
-          <span class="fi-done"><b>Critical</b> Chamber 4 · Technician dispatched <i>✓</i></span>
-        </div>
-        <div class="flow-item" style="--i:19;--y:150px;--r:7deg">
-          <span class="fi-raw">“12 memberships expiring this month”</span>
-          <span class="fi-done"><b>Campaign</b> 12 renewals · Follow-ups scheduled <i>✓</i></span>
-        </div>
-        <div class="flow-item" style="--i:20;--y:-35px;--r:-8deg">
-          <span class="fi-raw">“customer complained about last invoice”</span>
-          <span class="fi-done"><b>Complaint</b> Invoice #4471 · Owner review <i>✓</i></span>
-        </div>
-        <div class="flow-item" style="--i:21;--y:75px;--r:4deg">
-          <span class="fi-raw">“500 plates for the 22nd”</span>
-          <span class="fi-done"><b>Order</b> 500 plates · 22 Nov · Kitchen notified <i>✓</i></span>
-        </div>
-        <div class="flow-item" style="--i:22;--y:-125px;--r:2deg">
-          <span class="fi-raw">“milk collection short at 2 routes”</span>
-          <span class="fi-done"><b>Alert</b> Routes 4 &amp; 7 · Field officer notified <i>✓</i></span>
-        </div>
-        <div class="flow-item" style="--i:23;--y:110px;--r:-6deg">
-          <span class="fi-raw">“buyer asking for shipping docs”</span>
-          <span class="fi-done"><b>Task</b> Export docs · Ship desk · Due today <i>✓</i></span>
+      <div class="tw-app">
+        <p class="tw-k"><span class="tw-dex" data-dex="tiny" aria-hidden="true"></span>With DecisionOS, Dex hands you this to approve</p>
+        <div class="kp kp-sheet dp" role="img" aria-label="DecisionOS decision review: one task for Sunita Rao, due 11 December, repeating every day, waiting for approval">
+          <div class="dp-head"><span class="kp-btn kp-btn-36 kp-light"><svg class="ic"><use href="#i-arrow-l"/></svg>Walk-through</span><p><svg class="ic"><use href="#k-flag"/></svg>Change anything here, then approve. Nothing is created before that.</p></div>
+          <div class="dp-body">
+            <h3 class="dp-title">Collect the pending ABC Company payment</h3>
+            <div class="dp-grid">
+              <div class="dp-col">
+                <div class="kp-card"><p class="kp-label">The decision</p><p class="dp-sum">Check the pending ABC Company payment, remind Accounts, and update Rajesh by tomorrow.</p><span class="dp-callout">Approving creates 1 task <svg class="ic"><use href="#i-arrow"/></svg></span></div>
+                <div class="kp-card"><p class="kp-label">What was said <i>Voice note</i></p><p class="dp-quote">&ldquo;Please check the pending payment from ABC Company, remind the accounts team and update me by tomorrow.&rdquo;</p><span class="kp-btn kp-btn-40 kp-glass"><svg class="ic"><use href="#i-play"/></svg>Play the voice note</span></div>
+              </div>
+              <div class="kp-card"><p class="kp-label">What happens next <i>1 task</i></p>
+                <ol class="dp-tl">
+                  <li><span class="tl-dot is-ok"><svg class="ic"><use href="#i-check"/></svg></span><div><b>Raised by Rajesh Sharma</b><small>2m ago</small></div></li>
+                  <li><span class="tl-dot is-blue"></span><div><b>Waiting on you</b><small>Nothing below is created until it&rsquo;s approved</small></div></li>
+                  <li><span class="tl-dot is-mut"></span><div><b>Collect ABC Company payment</b>
+                    <div class="dp-ctrls"><span class="kp-sel kp-glass"><i class="kp-av">SR</i>Sunita Rao<svg class="ic"><use href="#i-chev-d"/></svg></span><span class="kp-sel kp-glass"><svg class="ic"><use href="#p-cal"/></svg>11 Dec</span><span class="kp-sel kp-glass"><svg class="ic"><use href="#k-repeat"/></svg>Every day<svg class="ic"><use href="#i-chev-d"/></svg></span></div>
+                    <small>Goes to Sunita Rao &middot; due 11 Dec &middot; high priority</small></div></li>
+                  <li><span class="tl-dot is-mut"></span><div><b>Reminder: Update Rajesh on the ABC payment</b><small>For Sunita Rao</small></div></li>
+                </ol>
+              </div>
+            </div>
+          </div>
+          <div class="dp-foot"><span class="kp-btn kp-ink"><svg class="ic"><use href="#k-cc"/></svg>Approve</span><span class="kp-btn kp-glass">Save as draft</span><span class="kp-btn kp-glass"><svg class="ic"><use href="#i-x"/></svg>Reject</span></div>
         </div>
       </div>
+    </div>
+
+    <p class="label how-sub">It works the same from any channel</p>
+
+    <div class="stepper stepper-tight">
+      <div class="stepper-media atmo atmo-haze">
+        <div class="atmo-grain" aria-hidden="true"></div>
+        <div class="x-stage" aria-live="polite"><div class="x-raw" id="x-input"></div><div class="x-out" id="x-output"></div></div>
+      </div>
+
+      <div class="stepper-list" role="tablist" aria-label="Input type">
+        <button class="step" role="tab" aria-selected="true" data-x="voice">
+          <span class="step-title">A voice note from the car.</span>
+          <span class="step-body">Language and people are detected automatically. The task gets an owner, a deadline and a rule for when to loop you back in.</span>
+        </button>
+        <button class="step" role="tab" aria-selected="false" data-x="whatsapp">
+          <span class="step-title">A message in the accounts group.</span>
+          <span class="step-body">Amount, party and age are read straight from the chat and routed to Finance, waiting for your OK.</span>
+        </button>
+        <button class="step" role="tab" aria-selected="false" data-x="photo">
+          <span class="step-title">A photo of a bill, no caption.</span>
+          <span class="step-body">Dex reads the party, the amount, the GST and the due date. You check it once and press File it.</span>
+        </button>
+        <button class="step" role="tab" aria-selected="false" data-x="text">
+          <span class="step-title">Three words in a text.</span>
+          <span class="step-body">The order, its owner and its due date are already in DecisionOS, so three words are enough to put it back on the right desk.</span>
+        </button>
+        <a class="pill pill-lime step-cta" href="https://www.decisionos.biz/signup">Run your first decision <svg class="ic ic-xs"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ============ SETUP: a conversation, not a project ============ -->
+<section class="section bg-white" id="setup">
+  <div class="wrap">
+    <div class="split-head">
+      <div>
+        <p class="label">Your way</p>
+        <h2 class="h-section reveal">Your company doesn&rsquo;t have to fit inside their software.</h2>
+      </div>
+      <p class="body-lg reveal">A system that works beautifully in one business gets in the way in another. DecisionOS adapts to how yours already runs.</p>
+    </div>
+    <div class="ways reveal" role="table" aria-label="Fixed software compared with DecisionOS">
+      <div class="ways-row ways-hd" role="row"><span role="columnheader">Fixed software</span><span role="columnheader">DecisionOS</span></div>
+      <div class="ways-row" role="row"><span role="cell">Starts with a template</span><span role="cell">Learns how your team already works</span></div>
+      <div class="ways-row" role="row"><span role="cell">Assigns roles by job title</span><span role="cell">Confirms who actually owns each decision</span></div>
+      <div class="ways-row" role="row"><span role="cell">Routes every approval the same way</span><span role="cell">Follows each team&rsquo;s rules for exceptions</span></div>
+      <div class="ways-row" role="row"><span role="cell">Leaves you chasing updates</span><span role="cell">Dex follows up, within limits you agree</span></div>
+      <div class="ways-row" role="row"><span role="cell">Makes the team adopt new steps</span><span role="cell">Asks the team before changing how it works</span></div>
+    </div>
+  </div>
+  <div class="wrap setup-grid setup-under">
+    <div class="setup-copy">
+      <p class="label">Setup</p>
+      <h3 class="h-section h-sub reveal">Set up in a conversation, not a project.</h3>
+      <p class="body-lg reveal">There is no fixed company structure to fit into. You explain how the company already runs, and DecisionOS builds around it.</p>
+      <ol class="setup-steps">
+        <li class="reveal"><b>Understand</b><span>Your number, name and website come first. Then Dex asks up to six questions, and each answer shapes the next one.</span></li>
+        <li class="reveal"><b>Build</b><span>Dex proposes your teams, workflows, approvals and routines. You check each one and change anything.</span></li>
+        <li class="reveal"><b>Start</b><span>Pick the first real process. Owners, deadlines and approvals are set, and the team begins the same day.</span></li>
+      </ol>
+    </div>
+
+    <div class="kp su-stage" id="setup-chat" data-mode="speaking" aria-hidden="true">
+      <div class="su-pane">
+        <div class="su-hd"><span class="su-mic"><svg class="ic"><use href="#i-mic"/></svg></span><div><b>Dex &middot; your setup interview</b><small id="su-count">Question 1 &middot; up to 6 &middot; speaking</small></div></div>
+        <div class="su-qa">
+          <div class="su-eb"><i class="su-dot"></i><span id="su-mode">Speaking &middot; read along</span><span class="su-builds"><i><svg class="ic"><use href="#k-flow"/></svg></i><span id="su-builds">This builds Workflow</span></span></div>
+          <h4 class="su-question" id="su-question"></h4>
+          <p class="su-why" id="su-why"></p>
+        </div>
+        <div class="su-ans"><p id="su-answer"></p><div class="su-row"><span class="su-speak"><svg class="ic kf"><use href="#i-spark"/></svg>Speak</span><span class="su-wave"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i><i style="--k:7"></i><i style="--k:8"></i><i style="--k:9"></i><i style="--k:10"></i><i style="--k:11"></i><i style="--k:12"></i><i style="--k:13"></i><i style="--k:14"></i><i style="--k:15"></i><i style="--k:16"></i><i style="--k:17"></i><i style="--k:18"></i><i style="--k:19"></i><i style="--k:20"></i><i style="--k:21"></i></span><span class="su-send"><svg class="ic"><use href="#i-send"/></svg>Send</span></div></div>
+        <div class="su-ft"><span>&lsaquo; Back</span><span class="su-bars" id="su-bars"><i></i><i></i><i></i><i></i><i></i><i></i></span><span>Skip &mdash; build from what you have</span></div>
+      </div>
+      <div class="g" id="su-proposal">
+        <div class="g-head"><span class="g-mono">ST</span><div><b>Sharma Textiles</b><small>Draft &middot; check it</small></div></div>
+        <div class="g-rail">
+          <span class="g-rs is-done"><i><svg class="ic"><use href="#i-check"/></svg></i>Teams</span><span class="g-rs is-done"><i><svg class="ic"><use href="#i-check"/></svg></i>Work</span><span class="g-rs is-on"><i><svg class="ic"><use href="#k-hand"/></svg></i>Approval</span><span class="g-rs"><i><svg class="ic"><use href="#k-repeat"/></svg></i>Repeat</span><span class="g-rs"><i><svg class="ic"><use href="#k-rocket"/></svg></i>Start</span>
+        </div>
+        <div class="g-body"><p class="g-title"><svg class="ic"><use href="#k-hand"/></svg>What waits for your OK <em>5</em></p><div class="g-rows"><div class="g-row"><i><svg class="ic"><use href="#k-hand"/></svg></i><span>Purchases above &#8377;50,000</span><em>&#9819; You</em></div><div class="g-row"><i><svg class="ic"><use href="#k-hand"/></svg></i><span>Discounts above 5%</span><em>&#9819; You</em></div><div class="g-row"><i><svg class="ic"><use href="#k-hand"/></svg></i><span>Changes after cutting</span><em>&#9819; You</em></div><div class="g-row"><i><svg class="ic"><use href="#k-hand"/></svg></i><span>Shipping a failed lot</span><em>&#9819; You</em></div><div class="g-row"><i><svg class="ic"><use href="#k-hand"/></svg></i><span>New supplier</span><em>&#9819; You</em></div></div></div>
+        <div class="g-dock"><span class="g-ask"><svg class="ic kf"><use href="#i-spark"/></svg>Ask Dex<s></s></span><span class="g-btn"><svg class="ic"><use href="#k-pencil"/></svg>Edit</span><span class="g-btn is-ok"><svg class="ic"><use href="#i-check"/></svg>OK</span></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ 04 · WHY DECISIONOS ============ -->
-<section class="section section-compare lap-under" id="compare">
+<!-- ============ TEAM: what the owner sees, what the employee sees ============ -->
+<section class="section bg-cream" id="team">
   <div class="wrap">
-    <div class="cmp-grid">
-
-      <div class="cmp-col cmp-col-labels">
-        <div class="cmp-head"><span class="cmp-name">Capability</span></div>
-        <ul class="cmp-rows">
-          <li><span class="cmp-label">Permanent company memory</span></li>
-          <li><span class="cmp-label">Turns talk into action</span></li>
-          <li><span class="cmp-label">Runs workflows &amp; approvals</span></li>
-          <li><span class="cmp-label">Accountability &amp; proof</span></li>
-          <li><span class="cmp-label">Learns how you operate</span></li>
-          <li><span class="cmp-label">Setup for a lean team</span></li>
-        </ul>
+    <div class="split-head">
+      <div>
+        <p class="label">For your team</p>
+        <h2 class="h-section reveal">Your team knows what to do, without asking you.</h2>
       </div>
+      <p class="body-lg reveal">The owner sees progress without chasing. Each person sees only their own work, broken into clear steps that Dex drafts for them. If your team can send a WhatsApp message, they can work in DecisionOS.</p>
+    </div>
 
-      <div class="cmp-col cmp-col-hero">
-        <div class="cmp-head">
-          <span class="cmp-badge">The operating brain</span>
-          <span class="cmp-name">DecisionOS</span>
+    <div class="seat-switch" role="tablist" aria-label="Whose screen">
+      <button role="tab" aria-selected="true" data-seat="owner">Owner</button>
+      <button role="tab" aria-selected="false" data-seat="employee">Employee</button>
+      <i class="seat-thumb" aria-hidden="true"></i>
+    </div>
+
+    <div class="seats" id="seats" data-seat="owner">
+      <div class="seat seat-owner" aria-label="What the owner sees">
+        <div class="seat-card kp kp-ground ap" role="img" aria-label="DecisionOS Approvals screen">
+          <div class="ap-head"><h4>Approvals</h4><span class="kp-track ap-scope"><span class="is-on">All</span><span>Mine</span></span></div>
+          <div class="kp-track ap-tabs"><span class="is-on"><svg class="ic"><use href="#i-check"/></svg>Tasks <em>3</em></span><span><svg class="ic"><use href="#p-cal"/></svg>Leave <em>1</em></span><span><svg class="ic"><use href="#p-coins"/></svg>Requests <em>2</em></span><span><svg class="ic"><use href="#k-flow"/></svg>Cards <em>1</em></span></div>
+          <div class="ap-grid">
+            <div class="bento is-high is-open"><div class="bento-top"><b>Confirm cotton supplier rates for Q3</b><span class="kp-chip"><svg class="ic"><use href="#p-cal"/></svg>Sun, 13 Dec</span></div><div class="bento-bot"><div><span class="kp-chip"><svg class="kp-ring" viewBox="0 0 14 14"><circle cx="7" cy="7" r="5.25" fill="none" stroke="#64748b" stroke-width="2.5" stroke-dasharray="2.6 2.4"/></svg>To do</span><span class="kp-chip is-amber"><svg class="ic"><use href="#i-shield"/></svg>Approval to start</span></div><span class="kp-avs"><i class="kp-av">AV</i></span></div></div>
+            <div class="bento is-med"><div class="bento-top"><b>Prepare revised quote for Delhi retailer</b><span class="kp-chip"><svg class="ic"><use href="#p-cal"/></svg>Wed, 9 Dec</span></div><div class="bento-bot"><div><span class="kp-chip is-blue"><svg class="kp-ring" viewBox="0 0 14 14"><circle cx="7" cy="7" r="5.25" fill="none" stroke="#bfdbfe" stroke-width="2.5"/><circle cx="7" cy="7" r="5.25" fill="none" stroke="#3b82f6" stroke-width="2.5" stroke-dasharray="23.7 33" transform="rotate(-90 7 7)"/></svg>Doing</span><span class="kp-chip is-amber"><svg class="ic"><use href="#i-shield"/></svg>Approval to close</span></div><span class="kp-avs"><i class="kp-av">PN</i></span></div></div>
+          </div>
+          <div class="kp-card ap-open"><p class="kp-label">Needs your approval</p><p>This task needs your approval before Amit Verma can start work.</p>
+            <div class="ap-acts"><span class="kp-btn kp-ink"><svg class="ic"><use href="#k-cc"/></svg>Approve</span><span class="kp-btn kp-glass"><svg class="ic"><use href="#k-xc"/></svg>Reject</span><span class="kp-btn kp-glass"><svg class="ic"><use href="#k-chat-x"/></svg>Ask clarification</span></div></div>
         </div>
-        <ul class="cmp-rows">
-          <li data-label="Permanent company memory"><span class="cmp-v cmp-yes">Full</span><small>Every decision &amp; record</small></li>
-          <li data-label="Turns talk into action"><span class="cmp-v cmp-yes">Yes</span><small>Tasks, records, rules</small></li>
-          <li data-label="Runs workflows &amp; approvals"><span class="cmp-v cmp-yes">Yes</span><small>End to end</small></li>
-          <li data-label="Accountability &amp; proof"><span class="cmp-v cmp-yes">Yes</span><small>Owners, proof, trail</small></li>
-          <li data-label="Learns how you operate"><span class="cmp-v cmp-yes">Yes</span><small>Business DNA</small></li>
-          <li data-label="Setup for a lean team"><span class="cmp-v cmp-yes">Minutes</span><small>Just talk</small></li>
+        <ul class="ticks seat-ticks">
+          <li>See every task&rsquo;s owner, deadline and progress</li>
+          <li>Only what needs your decision comes back to you</li>
+          <li>Approvals with the original context attached</li>
         </ul>
       </div>
 
-      <div class="cmp-col">
-        <div class="cmp-head"><span class="cmp-name">ChatGPT &amp; co.</span></div>
-        <ul class="cmp-rows">
-          <li data-label="Permanent company memory"><span class="cmp-v cmp-no">None</span><small>Forgets each chat</small></li>
-          <li data-label="Turns talk into action"><span class="cmp-v cmp-no">No</span><small>Text out only</small></li>
-          <li data-label="Runs workflows &amp; approvals"><span class="cmp-v cmp-no">No</span><small>&nbsp;</small></li>
-          <li data-label="Accountability &amp; proof"><span class="cmp-v cmp-no">No</span><small>&nbsp;</small></li>
-          <li data-label="Learns how you operate"><span class="cmp-v cmp-no">No</span><small>&nbsp;</small></li>
-          <li data-label="Setup for a lean team"><span class="cmp-v cmp-ok">Easy</span><small>&nbsp;</small></li>
+      <div class="seat seat-employee" aria-label="What an employee sees">
+        <div class="seat-card kp kp-sheet tv" role="img" aria-label="An opened task in DecisionOS, with Dex's steps">
+          <div class="tv-bar"><span class="tv-close"><svg class="ic"><use href="#i-x"/></svg>Close</span><span class="kp-btn kp-ink"><svg class="ic"><use href="#k-cc"/></svg>Complete</span><span class="tv-edit"><svg class="ic"><use href="#k-pencil"/></svg></span></div>
+          <div class="tv-body">
+            <div class="kp-card tv-hero"><div class="tv-r"><span class="tc-st is-doing"><svg class="kp-ring" viewBox="0 0 14 14"><circle cx="7" cy="7" r="5.25" fill="none" stroke="#bfdbfe" stroke-width="2.5"/><circle cx="7" cy="7" r="5.25" fill="none" stroke="#3b82f6" stroke-width="2.5" stroke-dasharray="23.7 33" transform="rotate(-90 7 7)"/></svg>Doing</span><div class="tv-due"><b>13 Dec</b><small>In 3 days</small></div></div>
+              <h4>Confirm cotton supplier rates for Q3</h4><p>Negotiate bulk pricing with Gujarat mill.</p>
+              <div class="tv-chips"><span><svg class="ic"><use href="#k-build"/></svg>Gujarat Cotton Mills</span><span><svg class="ic"><use href="#k-kanban"/></svg>Production</span></div></div>
+            <div class="kp-card"><p class="tv-sh"><svg class="ic"><use href="#k-list"/></svg>5 steps<span>40% complete</span></p><ol class="fs"><li class="is-done"><span class="fs-rail"><i><svg class="ic"><use href="#i-check"/></svg></i></span><div class="fs-c"><small>Step 1 · Done</small><p>Call Gujarat mill for a bulk quote</p></div></li><li class="is-done"><span class="fs-rail"><i><svg class="ic"><use href="#i-check"/></svg></i></span><div class="fs-c"><small>Step 2 · Done</small><p>Compare with last quarter&rsquo;s rate</p></div></li><li class="is-now"><span class="fs-rail"><i></i></span><div class="fs-c"><small>Step 3 · Up next</small><p>Ask for the 2-tonne slab price</p><span class="kp-btn kp-ink"><svg class="ic"><use href="#i-check"/></svg>Mark done</span></div></li><li class=""><span class="fs-rail"><i></i></span><div class="fs-c"><small>Step 4</small><p>Share the rates with Rajesh</p></div></li><li class=""><span class="fs-rail"><i></i></span><div class="fs-c"><small>Step 5</small><p>Upload the signed rate sheet</p></div></li></ol></div>
+            <div class="tv-guide kp-ink"><div><i><svg class="ic kf"><use href="#i-spark"/></svg></i>Dex &middot; step guide</div><p><span>I drafted 5 steps for this task &mdash; 2 done. Change any of them in Steps.</span><b><svg class="ic"><use href="#k-repeat"/></svg>Redraft</b></p></div>
+          </div>
+        </div>
+        <ul class="ticks seat-ticks">
+          <li>Only their own tasks, each with clear steps</li>
+          <li>Dex drafts the steps the moment a task arrives</li>
+          <li>Chat, hand off or escalate inside the task itself</li>
         </ul>
       </div>
-
-      <div class="cmp-col">
-        <div class="cmp-head"><span class="cmp-name">Traditional ERP</span></div>
-        <ul class="cmp-rows">
-          <li data-label="Permanent company memory"><span class="cmp-v cmp-mid">Data only</span><small>No context</small></li>
-          <li data-label="Turns talk into action"><span class="cmp-v cmp-no">No</span><small>You key it in</small></li>
-          <li data-label="Runs workflows &amp; approvals"><span class="cmp-v cmp-mid">Rigid</span><small>Heavy to set up</small></li>
-          <li data-label="Accountability &amp; proof"><span class="cmp-v cmp-mid">Partial</span><small>&nbsp;</small></li>
-          <li data-label="Learns how you operate"><span class="cmp-v cmp-no">No</span><small>&nbsp;</small></li>
-          <li data-label="Setup for a lean team"><span class="cmp-v cmp-no">Months</span><small>&amp; consultants</small></li>
-        </ul>
-      </div>
-
     </div>
   </div>
 </section>
 
-<!-- ============ 08 · WHO IT'S FOR ============ -->
-<section class="section" id="whats-inside">
-  <div class="wrap">
-    <h2 class="s-title">Built for people who carry the business in their head.</h2>
 
-    <div class="icp-grid">
-      <article class="icp-card">
-        <img class="icp-photo" src="assets/img/icp-founder.jpg" alt="A textile business owner at his desk beside a towering stack of ledgers">
-        <span class="icp-veil"></span>
-        <svg class="icp-frame" viewBox="0 0 400 500" aria-hidden="true"><rect x="1.5" y="1.5" width="397" height="497" rx="20" pathLength="100"/></svg>
-        <div class="icp-copy">
-          <p class="icp-role">Founder / CEO</p>
-          <p class="icp-line">Say it once. It gets assigned, tracked, and only comes back when it needs you.</p>
-        </div>
-      </article>
 
-      <article class="icp-card">
-        <img class="icp-photo" src="assets/img/icp-family.jpg" alt="A jewellery shop owner taking a call beside several ringing phones">
-        <span class="icp-veil"></span>
-        <svg class="icp-frame" viewBox="0 0 400 500" aria-hidden="true"><rect x="1.5" y="1.5" width="397" height="497" rx="20" pathLength="100"/></svg>
-        <div class="icp-copy">
-          <p class="icp-role">Family business owner</p>
-          <p class="icp-line">Finance, inventory and dispatch run themselves. You run the business.</p>
-        </div>
-      </article>
-
-      <article class="icp-card">
-        <img class="icp-photo" src="assets/img/icp-ops.jpg" alt="An operations lead reviewing a dispatch ledger in a warehouse">
-        <span class="icp-veil"></span>
-        <svg class="icp-frame" viewBox="0 0 400 500" aria-hidden="true"><rect x="1.5" y="1.5" width="397" height="497" rx="20" pathLength="100"/></svg>
-        <div class="icp-copy">
-          <p class="icp-role">Operations / Sales lead</p>
-          <p class="icp-line">Every task has an owner, a due date and a trail. Nothing chased twice.</p>
-        </div>
-      </article>
-
-      <article class="icp-card">
-        <img class="icp-photo" src="assets/img/icp-finance.jpg" alt="An accountant working calmly amid invoices suspended in the air">
-        <span class="icp-veil"></span>
-        <svg class="icp-frame" viewBox="0 0 400 500" aria-hidden="true"><rect x="1.5" y="1.5" width="397" height="497" rx="20" pathLength="100"/></svg>
-        <div class="icp-copy">
-          <p class="icp-role">Finance / accounts</p>
-          <p class="icp-line">Ask in plain English. Answers from your real history in seconds.</p>
-        </div>
-      </article>
+<!-- ============ COMPANY BRAIN DEMO ============ -->
+<section class="section bg-cream" id="brain">
+  <div class="wrap brain-grid">
+    <div class="brain-copy">
+      <p class="label">Company Brain</p>
+      <h2 class="h-section reveal">When someone leaves, the knowledge stays.</h2>
+      <p class="body-lg reveal">Hand-overs stop being a crisis. Every decision, SOP, price list and finished job sits in the Company Brain, so whoever takes over, or joins next month, can ask Dex how things are done here.</p>
+      <div class="cta-row reveal">
+        <button class="pill pill-lime" type="button" id="demo-focus">Try the live demo <svg class="ic ic-xs"><use href="#i-arrow"/></svg></button>
+        <button class="pill pill-outline" type="button" id="demo-play"><svg class="ic ic-xs"><use href="#i-play"/></svg> Watch it answer</button>
+      </div>
+      <ul class="ticks">
+        <li>Answers cite the original record</li>
+          <li>Take-overs start with the full history</li>
+        <li>Attach a bill or PDF and ask about it</li>
+        <li>Speak or type in English, हिन्दी or தமிழ்</li>
+        <li>People only see what their role allows</li>
+      </ul>
+      <div class="rule-once reveal">
+        <p class="rule-k">A rule you say once</p>
+        <p class="rule-q">&ldquo;If an order is delayed, update the customer. If it slips again, escalate to me.&rdquo;</p>
+        <p class="rule-s">It runs every time after that.</p>
+      </div>
     </div>
-    <p class="microline center">No new software to learn. If your team can send a WhatsApp message, they can run DecisionOS.</p>
-  </div>
-</section>
 
-<!-- ============ 03 · THE 10-SECOND WOW ============ -->
-<section class="section section-dark wow2" id="how-it-works">
-  <p class="wow2-ghost" data-ghost aria-hidden="true">Your voice is a command</p>
-  <div class="wrap">
-    <h2 class="s-title center wow2-lead">It takes only</h2>
-
-    <div class="wow2-count" data-count-to="10">
-      <span class="wc-num">0</span><span class="wc-unit">sec</span>
-    </div>
-    <p class="wow2-tail">to set a rule the company <em>never forgets</em>.</p>
-
-    <div class="wow2-bento">
-      <article class="w2 w2-a">
-        <span class="w2-key">Spoken</span>
-        <p class="w2-quote">&ldquo;From today, stop any dispatch that doesn&rsquo;t have payment approval.&rdquo;</p>
-      </article>
-      <article class="w2 w2-b">
-        <span class="w2-key">Understood</span>
-        <div class="w2-chips"><span>Operating Rule</span><span>Trigger: Dispatch</span><span>Payment approved</span><span>Company-wide</span></div>
-      </article>
-      <article class="w2 w2-c">
-        <span class="w2-key">Enforced</span>
-        <ul class="w2-out"><li>Live on every dispatch</li><li>Sales &amp; store notified</li><li>Exceptions escalate to you</li><li>Filed to the Brain</li></ul>
-      </article>
+    <div class="kp kp-ground brn" id="brain-demo">
+      <div class="brn-read" id="brn-read">
+        <div class="brn-welcome brn-in">
+          <span class="brn-spark"><svg class="ic kf"><use href="#i-spark"/></svg></span>
+          <h4>Good morning, Rajesh</h4>
+          <p>Ask about anything in your company &mdash; money owed, work running late, who is on what. Dex answers from your own records and shows you which.</p>
+          <p class="brn-try">Try asking</p>
+          <ul class="brn-list" id="ask-chips">
+            <li><button type="button" data-q="0">Show outstanding customer invoices<svg class="ic"><use href="#k-ur"/></svg></button></li>
+            <li><button type="button" data-q="1">Who approved the cotton yarn order?<svg class="ic"><use href="#k-ur"/></svg></button></li>
+            <li><button type="button" data-q="2">What did we decide about festive stock?<svg class="ic"><use href="#k-ur"/></svg></button></li>
+            <li><button type="button" data-q="3">Which employees have the most overdue tasks?<svg class="ic"><use href="#k-ur"/></svg></button></li>
+          </ul>
+        </div>
+        <div class="brn-thread" id="answer" aria-live="polite"></div>
+      </div>
+      <div class="brn-floor">
+        <form class="brn-comp" id="ask-form" autocomplete="off">
+          <span class="brn-ghost" aria-hidden="true"><svg class="ic"><use href="#i-clip"/></svg></span>
+          <input id="ask-input" type="text" placeholder="Ask about your company" aria-label="Ask Dex">
+          <button class="brn-disc ask-mic" type="button" aria-label="Record a voice note"><svg class="ic d-mic"><use href="#i-mic"/></svg><svg class="ic d-up"><use href="#k-up"/></svg></button>
+        </form>
+        <p class="brn-fn"><span>Dex answers from your records and can make mistakes.</span><span><svg class="ic"><use href="#k-books"/></svg>Company Brain</span></p>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ============ 05 · THE AI OPERATING BRAIN ============ -->
-<section class="section orbit-section" id="roadmap">
-  <div class="smudge" aria-hidden="true"></div>
+<!-- ============ AUTONOMY: hand over more, as trust grows ============ -->
+<section class="section bg-white" id="trust">
   <div class="wrap">
-    <h2 class="s-title center">One brain. Every input. <em>Total recall.</em></h2>
-
-    <div class="orbit-stage" aria-hidden="true">
-      <div class="orbit-core"><span>Decision<b>OS</b></span></div>
-      <div class="orbit-ring ring-a" style="--dur:38s">
-        <div class="orb-slot" style="--a:0deg"><span class="orb">Voice</span></div>
-        <div class="orb-slot" style="--a:90deg"><span class="orb">WhatsApp</span></div>
-        <div class="orb-slot" style="--a:180deg"><span class="orb">Photos</span></div>
-        <div class="orb-slot" style="--a:270deg"><span class="orb">PDFs</span></div>
+    <div class="split-head">
+      <div>
+        <p class="label">Autonomy</p>
+        <h2 class="h-section reveal">Hand over more, as trust grows.</h2>
       </div>
-      <div class="orbit-ring ring-b" style="--dur:56s">
-        <div class="orb-slot" style="--a:45deg"><span class="orb orb-cap">Senses</span></div>
-        <div class="orb-slot" style="--a:135deg"><span class="orb orb-cap">Understands</span></div>
-        <div class="orb-slot" style="--a:225deg"><span class="orb orb-cap">Acts</span></div>
-        <div class="orb-slot" style="--a:315deg"><span class="orb orb-cap">Anticipates</span></div>
-      </div>
+      <p class="body-lg reveal">You choose how much Dex runs on its own, and you can change it any time. You set the intent and make the judgment calls. Dex handles the coordination and the follow-through.</p>
     </div>
-
-    <ol class="rail" data-rail>
-      <li class="rail-stop"><span class="dot"></span><b>Capture</b><small>Voice becomes record</small></li>
-      <li class="rail-stop"><span class="dot"></span><b>Organize</b><small>Routed, owned, filed</small></li>
-      <li class="rail-stop"><span class="dot"></span><b>Manage</b><small>AI balances the load</small></li>
-      <li class="rail-stop"><span class="dot"></span><b>Recommend</b><small>It proposes the move</small></li>
-      <li class="rail-stop rail-final"><span class="dot"></span><b>Autonomous</b><small>It runs; you steer</small></li>
+    <ol class="ladder reveal" aria-label="How much Dex runs on its own, from least to most">
+      <li class="rung is-live"><span class="rung-n">1</span><b>Record</b><p>Dex keeps every decision, task and approval.</p><small>You run the business.</small><em>Live</em></li>
+      <li class="rung is-live"><span class="rung-n">2</span><b>Understand</b><p>Dex knows why each thing was decided, and who agreed.</p><small>You ask, and decide.</small><em>Live</em></li>
+      <li class="rung is-live"><span class="rung-n">3</span><b>Assist</b><p>Dex drafts the tasks, the steps and the follow-ups.</p><small>You approve.</small><em>Live</em></li>
+      <li class="rung"><span class="rung-n">4</span><b>Act</b><p>Dex carries out what you&rsquo;ve authorised, within your limits.</p><small>You set the limits.</small><em>Next</em></li>
+      <li class="rung"><span class="rung-n">5</span><b>Learn</b><p>Dex improves how the business runs.</p><small>You review what it suggests.</small><em>Next</em></li>
     </ol>
-  </div>
-</section>
-
-<!-- ============ 09 · EXECUTION ENGINE ============ -->
-<section class="section section-dark bento-section">
-  <div class="grid-bg" data-parallax="grid" aria-hidden="true"></div>
-  <div class="wrap">
-    <h2 class="s-title center">Where decisions become <em>done.</em></h2>
-
-    <div class="bento">
-      <article class="bt bt-wide">
-        <div class="bt-viz bt-tasks" aria-hidden="true">
-          <span class="row done"><i></i>Reconcile packaging invoice</span>
-          <span class="row done"><i></i>Return signed agreement</span>
-          <span class="row"><i></i>Release distributor payout</span>
-          <span class="row"><i></i>Chase Salem receivable</span>
-        </div>
-        <h3>My Work</h3>
-        <p>Everyone opens one list. Only what is theirs.</p>
-      </article>
-
-      <article class="bt">
-        <div class="bt-viz bt-steps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-        <h3>AI guides the steps</h3>
-        <p>Progress updates itself.</p>
-      </article>
-
-      <article class="bt">
-        <div class="bt-viz bt-proof" aria-hidden="true"><span class="ph"></span><span class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
-        <h3>Proof, not promises</h3>
-        <p>Photos and voice notes attached.</p>
-      </article>
-
-      <article class="bt">
-        <div class="bt-viz bt-hand" aria-hidden="true"><span class="av">PN</span><b>→</b><span class="av av2">RK</span></div>
-        <h3>Handoffs with context</h3>
-        <p>Nothing re-explained.</p>
-      </article>
-
-      <article class="bt bt-wide">
-        <div class="bt-viz bt-flow" aria-hidden="true">
-          <span class="node on">Order</span><span class="ln on"></span>
-          <span class="node on">Invoice</span><span class="ln"></span>
-          <span class="node">Dispatch</span><span class="ln"></span>
-          <span class="node">Paid</span>
-        </div>
-        <h3>Workflows run start to finish</h3>
-        <p>Sales-dispatch. Purchase-payment.</p>
-      </article>
-
-      <article class="bt bt-alert">
-        <div class="bt-viz bt-esc" aria-hidden="true"><span class="pill amber">Due</span><span class="pill red">Overdue</span><span class="pill up">Escalated</span></div>
-        <h3>Chased without you</h3>
-        <p>Blockers rise before they burn.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 11 · BUSINESS DNA ============ -->
-<section class="section dna-section">
-  <div class="wrap">
-    <h2 class="s-title center">It learns how <em>you</em> operate.</h2>
-
-    <div class="dna-stage">
-      <span class="dna-becomes">it becomes you</span>
-      <div class="dna-plot">
-        <div class="dna-field" aria-hidden="true"></div>
-        <svg class="dna-graph" viewBox="0 0 900 260" preserveAspectRatio="none" aria-hidden="true">
-          <path class="dg-line" pathLength="100" d="M18,238 C180,230 320,214 470,172 C620,130 740,72 872,30"/>
-          <circle class="dg-end" cx="872" cy="30" r="7"/>
-          <path class="dg-ring" pathLength="100" fill="none"
-            d="M850,-9 C818,-2 812,25 830,50 C850,74 894,72 908,49 C922,27 913,-1 888,-8 C868,-14 843,-10 834,6"/>
-        </svg>
-      </div>
-      <div class="dna-scale"><span>Day one</span><span>Month twelve</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 12 · PROACTIVE INTELLIGENCE ============ -->
-<section class="section section-dark brief-section" id="brief">
-  <div class="wrap">
-    <h2 class="s-title center">It reports to <em>you.</em></h2>
-
-    <div class="brief-bento">
-      <article class="bb bb-main" data-brief>
-        <div class="bb-tabs" aria-hidden="true">
-          <span class="on">Morning</span><span>Evening</span><span>Weekly</span><span>Monthly</span>
-        </div>
-        <p class="bb-tag" aria-hidden="true">&#10022; Written by DecisionOS</p>
-        <div class="bb-slides" aria-hidden="true">
-          <p class="bb-slide on">Cash is healthy but ageing receivables are the pressure point: &#8377;4,00,000 sits past thirty days with one retailer. Six decisions are waiting on you, the oldest for three days.</p>
-          <p class="bb-slide">Eleven tasks closed today and two slipped. The packaging reconciliation is still blocking the distributor payout, and tomorrow&rsquo;s dispatch needs your approval before 9am.</p>
-          <p class="bb-slide">This week: 43 decisions captured, 38 executed, 5 still open. Collections improved 12%. Your slowest loop is purchase approvals, averaging 2.4 days.</p>
-          <p class="bb-slide">November closed at &#8377;18,42,300 billed against &#8377;16,21,000 received. Net margin held at 22%. Two vendors slipped on delivery twice or more and are worth renegotiating.</p>
-        </div>
-        <h3>The CEO Brief</h3>
-        <p class="bb-sub">Your morning, written for you. Not a dashboard to decode.</p>
-      </article>
-
-      <article class="bb bb-score">
-        <div class="score-dial" data-count-to="87" aria-hidden="true">
-          <svg viewBox="0 0 120 120">
-            <circle class="sd-track" cx="60" cy="60" r="50"/>
-            <circle class="sd-fill" cx="60" cy="60" r="50" pathLength="100"/>
-          </svg>
-          <span class="sd-val">0</span>
-        </div>
-        <h3>Operating Score</h3>
-        <p class="bb-sub">Company health, live.</p>
-        <div class="score-rows" aria-hidden="true">
-          <span><b>Sarah</b><i style="--w:92%"></i></span>
-          <span><b>Daniel</b><i style="--w:78%"></i></span>
-          <span><b>Alex</b><i style="--w:54%"></i></span>
-        </div>
-      </article>
-
-      <article class="bb bb-ask">
-        <h3>Talk to your data</h3>
-        <div class="ask-bar" aria-hidden="true">
-          <span class="ask-q"></span><i class="caret"></i>
-          <span class="ask-icons">
-            <button type="button" class="ask-ic" aria-label="Attach a file"><svg viewBox="0 0 24 24"><path d="M21 11.5l-8.5 8.5a5 5 0 01-7-7l8.5-8.5a3.5 3.5 0 015 5l-8.5 8.5a2 2 0 01-3-3l8-8"/></svg></button>
-            <button type="button" class="ask-ic ask-mic" aria-label="Speak"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 013 3v6a3 3 0 01-6 0V6a3 3 0 013-3zM6 11a6 6 0 0012 0M12 19v2"/></svg></button>
-          </span>
-        </div>
-        <p class="bb-sub">Ask in plain English, attach a document, or just speak. Answers come from your own records.</p>
-      </article>
+    <div class="control">
+      <p class="control-h">You stay in control.</p>
+      <ul class="control-list">
+        <li>Sensitive decisions wait for you, with the original context attached.</li>
+        <li>Every action has a trail: who decided what, and when.</li>
+        <li>People see only what their role allows.</li>
+        <li>Each company&rsquo;s data is kept apart.</li>
+      </ul>
+      <button class="brief-teaser bt-plain" type="button" data-open="brief"><span><b>See your morning brief</b><small>What Dex has waiting for you at 7 am.</small></span><svg class="ic ic-sm"><use href="#i-arrow"/></svg></button>
     </div>
   </div>
 </section>
 
 
 
-<!-- ============ 15 · TRUST STRIP ============ -->
-<section class="trust-strip">
-  <div class="wrap">
-    <p><span>Multi-tenant &amp; isolated per company</span><span>Role-based access</span><span>Secure sign-in</span><span>Enterprise discipline, founder simplicity</span></p>
-  </div>
-</section>
 
-<!-- ============ 16 · EARLY ACCESS ============ -->
-<section class="section pricing-section" id="early-access">
-  <div class="pricing-bg" aria-hidden="true"></div>
-  <div class="wrap">
-    <h2 class="s-title center">Start free. Grow into it.</h2>
 
-    <div class="price-grid">
-      <article class="pc">
-        <p class="pc-name">Free</p>
-        <p class="pc-price">&#8377;0<span>/mo</span></p>
-        <p class="pc-for">For trying it on one team.</p>
-        <ul class="pc-list">
-          <li>Capture by voice, text &amp; WhatsApp</li>
-          <li>Up to 3 users</li>
-          <li>Tasks, owners &amp; due dates</li>
-          <li>30-day memory</li>
-        </ul>
-      </article>
 
-      <article class="pc pc-featured">
-        <span class="pc-flag">Most chosen</span>
-        <p class="pc-name">Plus</p>
-        <p class="pc-price">&#8377;4,999<span>/mo</span></p>
-        <p class="pc-for">For a growing operation.</p>
-        <ul class="pc-list">
-          <li>Everything in Free</li>
-          <li>Up to 25 users</li>
-          <li>Workflows &amp; approval gates</li>
-          <li>The AI CFO &amp; inventory</li>
-          <li>Unlimited Company Brain</li>
-        </ul>
-      </article>
-
-      <article class="pc">
-        <p class="pc-name">Pro</p>
-        <p class="pc-price">&#8377;12,999<span>/mo</span></p>
-        <p class="pc-for">For running the whole company on it.</p>
-        <ul class="pc-list">
-          <li>Everything in Plus</li>
-          <li>Unlimited users</li>
-          <li>CEO Brief &amp; Operating Score</li>
-          <li>Business DNA &amp; recommendations</li>
-          <li>Priority onboarding</li>
-        </ul>
-      </article>
+<!-- ============ START: the close, plans, and six questions ============ -->
+<section class="final atmo atmo-ember" id="start">
+  <div class="atmo-grain" aria-hidden="true"></div>
+  <div class="wrap final-inner">
+    <div class="final-dex" data-dex="final" aria-hidden="true"></div>
+    <h2 class="h-display reveal">Start with the one thing<br>you keep chasing.</h2>
+    <p class="hero-lead reveal">Bring one real process and have it running this week. It&rsquo;s free while we finalise plans.</p>
+    <div class="cta-row reveal">
+      <a class="pill pill-lime" href="https://www.decisionos.biz/signup">Start free <svg class="ic ic-xs"><use href="#i-arrow"/></svg></a>
+      <a class="pill pill-glass" href="guide/">Read the user guide</a>
     </div>
 
-    <div class="pricing-cta">
-      <button type="button" class="btn btn-primary btn-lg" id="open-access">Request Early Access <span aria-hidden="true">&rarr;</span></button>
+    <div class="final-faq" id="faq">
+      <p class="label label-light">The things founders ask first</p>
+      <div class="faq-list">
+        <details class="qa">
+          <summary>How long does setup take?<svg class="ic ic-sm"><use href="#i-plus"/></svg></summary>
+          <p>One conversation. Dex asks up to six questions about how your company works, proposes a workspace for you to review, and you start with one real process. Add more as you go.</p>
+        </details>
+        <details class="qa">
+          <summary>What does my team need to learn?<svg class="ic ic-sm"><use href="#i-plus"/></svg></summary>
+          <p>Very little. Each person sees only their own tasks, each with clear steps, and when they are stuck they ask Dex. If your team can send a WhatsApp message, they can work in DecisionOS.</p>
+        </details>
+        <details class="qa">
+          <summary>We tried software before and the team stopped using it. Why is this different?<svg class="ic ic-sm"><use href="#i-plus"/></svg></summary>
+          <p>Nobody has to fill in a system. Work arrives from voice and WhatsApp, every task comes with clear steps, and we measure success by work completed, not by sign-ups or logins.</p>
+        </details>
+        <details class="qa">
+          <summary>How much does Dex do on its own?<svg class="ic ic-sm"><use href="#i-plus"/></svg></summary>
+          <p>As much as you allow, and no more. Start with Dex keeping the record and drafting follow-ups. Hand it more as your confidence grows. Anything your team has agreed needs your judgment still comes to you.</p>
+        </details>
+        <details class="qa">
+          <summary>What if Dex gets something wrong?<svg class="ic ic-sm"><use href="#i-plus"/></svg></summary>
+          <p>Sensitive and high-impact items wait for your approval before anything happens, and every action carries a trail back to who decided what. Nothing runs silently: you can always see it, correct it and override it.</p>
+        </details>
+        <details class="qa">
+          <summary>Does this replace my accounting software or ERP?<svg class="ic ic-sm"><use href="#i-plus"/></svg></summary>
+          <p>No. Keep them. They record what happened. DecisionOS runs the layer above them: decisions, tasks, approvals and follow-ups. We&rsquo;ll map how it fits your setup during onboarding.</p>
+        </details>
+      </div>
+      <p class="final-mail">Still curious? <a class="u-link" href="mailto:support@decisionos.biz">Write to us</a> and a person will reply.</p>
     </div>
-  </div>
-</section>
-
-<!-- ============ 17 · FAQ ============ -->
-<section class="section section-sunken" id="faq">
-  <div class="wrap">
-    <h2 class="s-title center">The things founders ask first.</h2>
-
-    <div class="accordion accordion-faq" id="faq-accordion">
-      <div class="accordion-item">
-        <button class="accordion-trigger" aria-expanded="false">
-          <span class="acc-title">Is this just ChatGPT with extra steps?</span>
-          <svg class="acc-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
-        </button>
-        <div class="accordion-panel"><p>No. ChatGPT answers questions and forgets between chats. DecisionOS remembers every decision permanently, turns talk into real tasks and records automatically, and runs full approval workflows, not just text replies.</p></div>
-      </div>
-      <div class="accordion-item">
-        <button class="accordion-trigger" aria-expanded="false">
-          <span class="acc-title">What happens to a decision that needs my approval?</span>
-          <svg class="acc-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
-        </button>
-        <div class="accordion-panel"><p>It lands in your queue with the original context attached. You edit, approve, or reassign it directly. Sensitive items are gated behind owner approval by default, so nothing sensitive executes without you.</p></div>
-      </div>
-      <div class="accordion-item">
-        <button class="accordion-trigger" aria-expanded="false">
-          <span class="acc-title">Is my company&rsquo;s data safe?</span>
-          <svg class="acc-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
-        </button>
-        <div class="accordion-panel"><p>Yes. DecisionOS is multi-tenant and isolated per company, with role-based access so people only see what they should, and secure sign-in throughout. Enterprise discipline, founder simplicity.</p></div>
-      </div>
-      <div class="accordion-item">
-        <button class="accordion-trigger" aria-expanded="false">
-          <span class="acc-title">Do I have to change how my team already works?</span>
-          <svg class="acc-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
-        </button>
-        <div class="accordion-panel"><p>No. DecisionOS listens on the channels your team already uses: voice, text, WhatsApp, PDFs, photos and spreadsheets. If your team can send a WhatsApp message, they can run DecisionOS.</p></div>
-      </div>
-      <div class="accordion-item">
-        <button class="accordion-trigger" aria-expanded="false">
-          <span class="acc-title">How long before it actually understands my business?</span>
-          <svg class="acc-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
-        </button>
-        <div class="accordion-panel"><p>From day one it captures and executes. Over time, every decision, approval and workflow becomes a data point about how your specific business runs. That&rsquo;s your Business DNA, and it keeps compounding the longer you run on it.</p></div>
-      </div>
-      <div class="accordion-item">
-        <button class="accordion-trigger" aria-expanded="false">
-          <span class="acc-title">What&rsquo;s live today vs. still coming?</span>
-          <svg class="acc-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
-        </button>
-        <div class="accordion-panel"><p>Capture and Organize, which turn voice/text/WhatsApp into structured, executed work, are live today. Manage, Recommend, and a fully autonomous mode are the next stages on the roadmap. We&rsquo;ll always tell you plainly which is which.</p></div>
-      </div>
-      <div class="accordion-item">
-        <button class="accordion-trigger" aria-expanded="false">
-          <span class="acc-title">What if the AI gets a decision wrong?</span>
-          <svg class="acc-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
-        </button>
-        <div class="accordion-panel"><p>Sensitive and high-impact items are gated behind owner approval before anything executes, and every action carries a full trail back to who decided what. Nothing runs silently. You can always see it, correct it, and override it.</p></div>
-      </div>
-      <div class="accordion-item">
-        <button class="accordion-trigger" aria-expanded="false">
-          <span class="acc-title">Does this replace my accounting software or ERP?</span>
-          <svg class="acc-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
-        </button>
-        <div class="accordion-panel"><p>DecisionOS runs the operating layer above your records: decisions, tasks, approvals, and a live finance view. Talk to us about your specific stack during onboarding and we&rsquo;ll map out exactly how it fits alongside what you already use.</p></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 18 · FINAL CTA ============ -->
-<section class="final-cta">
-  <div class="sky" aria-hidden="true">
-    <div class="sky-clouds"></div>
-    <div class="sky-stars" id="sky-stars"></div>
-  </div>
-  <div class="wrap">
-    <h2>Every business decision,<br><em>remembered, organized,<br>and executed.</em></h2>
-    <a href="#early-access" class="btn btn-primary btn-lg">Request Early Access <span aria-hidden="true">→</span></a>
   </div>
 </section>
 
 </main>
 
 <!-- ============ FOOTER ============ -->
-<footer class="site-footer">
-  <div class="wrap footer-inner">
-    <a href="#top" class="logo"><img src="assets/img/logo.png" alt="DecisionOS"></a>
-    <nav class="footer-nav" aria-label="Footer">
-      <a href="#problem">The Problem</a>
-      <a href="#whats-inside">Who It&rsquo;s For</a>
-      <a href="#how-it-works">How It Works</a>
-      <a href="#roadmap">The Brain</a>
-      <a href="#early-access">Pricing</a>
-      <a href="#faq">FAQ</a>
-    </nav>
-    <p class="footer-meta">&copy; 2026 DecisionOS. All rights reserved.</p>
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a href="#top" class="brand" aria-label="DecisionOS home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-word">Decision<span>OS</span></span>
+      </a>
+      <p>Effortlessly organized. Even when you&rsquo;re away.</p>
+    </div>
+    <div class="fcol">
+      <p>Product</p>
+      <a href="#how">Dex</a><a href="#setup">Your way</a><a href="#team">For your team</a><a href="#brain">Company Brain</a><a href="#trust">Autonomy</a>
+    </div>
+    <div class="fcol">
+      <p>Resources</p>
+      <a href="story/">See how it works</a><a href="#faq">FAQ</a><a href="guide/">User guide</a>
+    </div>
+    <div class="fcol">
+      <p>Company</p>
+      <a href="https://www.decisionos.biz/signup">Start free</a><a href="https://www.decisionos.biz/login">Log in</a><a href="https://www.decisionos.biz/privacy">Privacy</a><a href="https://www.decisionos.biz/terms">Terms</a><a href="mailto:support@decisionos.biz">Support</a>
+    </div>
+  </div>
+  <div class="wrap footer-base">
+    <span>&copy; <span id="year">2026</span> DecisionOS</span>
+    <span>Made for founder-led businesses</span>
   </div>
 </footer>
 
-<script src="js/main.js?v=44"></script>
-<!-- ============ ACCESS MODAL ============ -->
-<div class="modal-root" id="access-modal" hidden>
+<!-- ============ MODAL: CEO Brief ============ -->
+<div class="modal" id="modal-brief" hidden>
   <div class="modal-scrim" data-close></div>
-  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="access-title">
-    <button class="modal-x" type="button" data-close aria-label="Close">&times;</button>
-    <h3 id="access-title">Request early access</h3>
-    <p class="modal-sub">Tell us how your team runs today. We will set up your Company Brain around it.</p>
-    <form class="modal-form" id="access-form">
-      <input type="text" name="name" placeholder="Your name" required>
-      <input type="text" name="business" placeholder="Business name" required>
-      <input type="tel" name="phone" placeholder="Phone number" required>
-      <input type="tel" name="whatsapp" placeholder="WhatsApp number">
-      <input type="email" name="email" placeholder="Email address" required>
-      <button type="submit" class="btn btn-primary btn-lg">Request Early Access <span aria-hidden="true">&rarr;</span></button>
-      <p class="modal-note" id="modal-note"></p>
-    </form>
-  </div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="brief-title">
+    <button class="modal-x" type="button" data-close aria-label="Close"><svg class="ic ic-sm"><use href="#i-x"/></svg></button>
+    <p class="label">From Dex, every morning at 7 am</p>
+    <h3 id="brief-title">Your morning brief</h3>
+    <div class="kp kp-glass mb">
+      <div class="mb-top"><span class="mb-sun"><svg class="ic"><use href="#k-sun"/></svg></span><span><b>Your morning brief</b><small>3 things need you &middot; 1 meeting today &middot; 2 late</small></span><svg class="ic"><use href="#i-chev-d"/></svg></div>
+      <div class="mb-grid">
+        <div><p class="mb-k">Needs you</p><p>1 decision waiting for you &mdash; Hire a dispatch coordinator</p><p>1 card waiting for your sign-off &mdash; PO #221 &middot; Cotton yarn</p><p>1 task waiting for your approval &mdash; Confirm cotton supplier rates</p></div>
+        <div><p class="mb-k">Dex asks</p><div class="mb-ask"><span>What was decided in &lsquo;Supplier review&rsquo;?</span><i><svg class="ic"><use href="#i-check"/></svg></i><i><svg class="ic"><use href="#i-x"/></svg></i></div></div>
+        <div><p class="mb-k">Your day</p><p>11:00 &middot; Supplier review</p><p>Due: Send revised festive quote to Kapoor Retail</p><p class="mb-late">2 late</p></div>
+        <div><p class="mb-k">The company yesterday</p><p>2 won (&#8377;3,10,000) &middot; 0 lost &middot; 4 cards moved</p><p>Money in: &#8377;1,85,000</p><p>Late: Sales 1 &middot; Dispatch 1</p></div>
+        <div class="mb-wide"><p class="mb-k">Since yesterday &middot; 6 quiet updates</p><p class="mb-q">Amit Verma started Confirm cotton supplier rates for Q3</p><p class="mb-q">Sunita Rao filed 1 purchase bill &mdash; in Expenses</p></div>
+      </div>
+    </div>
+    </div>
 </div>
+
+<script src="vendor/dex-mascot.js?v=1"></script>
+<script src="js/dex.js?v=302"></script>
+<script src="js/main.js?v=330"></script>
 </body>
 </html>

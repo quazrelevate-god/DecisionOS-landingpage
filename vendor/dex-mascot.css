@@ -1,0 +1,317 @@
+/* Dex mark (glass mascot) styles, from dex-mascot.html (built 2026-12-10). Only the mark and its host. */
+/* ── src/components/dexmark/dexmark.css ── */
+/* THE DEX MARK (components/dexmark): the live mark (.lg-logo) and the big-shape glass pane (.ld-pane).
+   Moved out of the Design Lab on 6 Dec 2026 so the Desk and the lab draw the same mark; the lab's own
+   stages and controls stay in pages/designlab/logoglass/logoglass.css.
+   Colours of the glass come from the stage's tone — light, vivid, dark — as
+   custom properties, so changing the background never redraws a frame. */
+
+/* ── the mark ─────────────────────────────────────────────────────────── */
+/* R4: not shown until its first frame is drawn and its lens maps are decoded (GlassLogo showWhenReady) — the frames
+   before that are the layers' defaults (a hard halo, a square milky glass). Visibility, not opacity: an opacity on an
+   ancestor of the glass would flatten its lens. */
+.lg-logo:not([data-shown]) { visibility: hidden; }
+.lg-logo {
+  position: relative;
+  flex: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  /* light: the reference — milky clear glass on warm white */
+  --lg-tint0: rgba(255, 255, 255, 0.02);
+  --lg-tint1: rgba(255, 255, 255, 0.1);
+  --lg-tint2: rgba(255, 255, 255, 0.32);
+  --lg-rim0: rgba(255, 255, 255, 0.95);
+  --lg-rim1: rgba(170, 168, 166, 0.72);
+  --lg-rim2: rgba(118, 116, 114, 0.88);
+  --lg-outer: rgba(255, 255, 255, 0.75);
+  --lg-inshadow: rgba(70, 60, 55, 0.14);
+  --lg-caustic: rgba(255, 255, 255, 0.95);
+  --lg-inline: rgba(255, 255, 255, 0.9);
+  --lg-hair: rgba(0, 0, 0, 0.16);
+  --lg-spec2: 0.55;
+  --lg-sh-amb: rgba(60, 45, 35, 0.3);
+  --lg-sh-con: rgba(40, 30, 25, 0.24);
+  --lg-n-shadow: rgba(0, 0, 0, 0.34);
+  /* the cover glass over the nodes */
+  --lg-crim0: rgba(255, 255, 255, 0.85);
+  --lg-crim1: rgba(255, 255, 255, 0.18);
+  --lg-crim2: rgba(150, 146, 142, 0.38);
+  --lg-chair: rgba(0, 0, 0, 0.07);
+  --lg-cstreak: 0.28;
+  --lg-cspec: 0.85;
+  --lg-band: rgba(255, 255, 255, 0.26);
+}
+.lg-tone--vivid {
+  --lg-tint0: rgba(255, 255, 255, 0.06);
+  --lg-tint1: rgba(255, 255, 255, 0.12);
+  --lg-tint2: rgba(255, 255, 255, 0.3);
+  --lg-rim0: rgba(255, 255, 255, 1);
+  --lg-rim1: rgba(255, 255, 255, 0.38);
+  --lg-rim2: rgba(255, 255, 255, 0.72);
+  --lg-outer: rgba(255, 255, 255, 0.4);
+  --lg-inshadow: rgba(0, 0, 0, 0.16);
+  --lg-caustic: rgba(255, 255, 255, 0.75);
+  --lg-inline: rgba(255, 255, 255, 0.72);
+  --lg-hair: rgba(0, 0, 0, 0.2);
+  --lg-spec2: 0.7;
+  --lg-sh-amb: rgba(20, 10, 40, 0.32);
+  --lg-sh-con: rgba(20, 10, 30, 0.28);
+  --lg-n-shadow: rgba(0, 0, 0, 0.5);
+  --lg-crim0: rgba(255, 255, 255, 0.9);
+  --lg-crim1: rgba(255, 255, 255, 0.2);
+  --lg-crim2: rgba(255, 255, 255, 0.4);
+  --lg-chair: rgba(0, 0, 0, 0.1);
+  --lg-cstreak: 0.36;
+  --lg-cspec: 0.9;
+}
+.lg-tone--dark {
+  --lg-tint0: rgba(255, 255, 255, 0.03);
+  --lg-tint1: rgba(255, 255, 255, 0.05);
+  --lg-tint2: rgba(255, 255, 255, 0.13);
+  --lg-rim0: rgba(255, 255, 255, 0.9);
+  --lg-rim1: rgba(255, 255, 255, 0.18);
+  --lg-rim2: rgba(255, 255, 255, 0.52);
+  --lg-outer: rgba(255, 255, 255, 0.12);
+  --lg-inshadow: rgba(0, 0, 0, 0.45);
+  --lg-caustic: rgba(255, 255, 255, 0.35);
+  --lg-inline: rgba(255, 255, 255, 0.36);
+  --lg-hair: rgba(0, 0, 0, 0.6);
+  --lg-spec2: 0.75;
+  --lg-sh-amb: rgba(0, 0, 0, 0.6);
+  --lg-sh-con: rgba(0, 0, 0, 0.55);
+  --lg-n-shadow: rgba(0, 0, 0, 0.75);
+  --lg-crim0: rgba(255, 255, 255, 0.6);
+  --lg-crim1: rgba(255, 255, 255, 0.1);
+  --lg-crim2: rgba(255, 255, 255, 0.24);
+  --lg-chair: rgba(0, 0, 0, 0.35);
+  --lg-cstreak: 0.3;
+  --lg-cspec: 0.7;
+  --lg-band: rgba(255, 255, 255, 0.2);
+}
+/* THE GLASS IS CLEAR (2026-12-05, founder: "no need to apply the same level
+   of translucence" as the dock): the milky body thins to a breath, so what
+   the lens bends — and the colour it splits at the rim — reads through
+   instead of under a white wash. The same with or without the bend. */
+.lg-logo.lg-tone--light {
+  --lg-tint0: rgba(255, 255, 255, 0);
+  --lg-tint1: rgba(255, 255, 255, 0.03);
+  --lg-tint2: rgba(255, 255, 255, 0.14);
+  --lg-caustic: rgba(255, 255, 255, 0.8);
+}
+.lg-logo.lg-tone--vivid {
+  --lg-tint0: rgba(255, 255, 255, 0);
+  --lg-tint1: rgba(255, 255, 255, 0.03);
+  --lg-tint2: rgba(255, 255, 255, 0.12);
+  --lg-caustic: rgba(255, 255, 255, 0.6);
+}
+.lg-logo.lg-tone--dark {
+  --lg-tint1: rgba(255, 255, 255, 0.02);
+  --lg-tint2: rgba(255, 255, 255, 0.07);
+}
+.lg-logo .lg-glow,
+.lg-logo .lg-nodes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+.lg-logo .lg-glow {
+  width: 100%;
+  height: 100%;
+}
+/* On a bright colour ground the glow lights the colour under it (screen)
+   instead of laying more paint over it, so it still reads as light. */
+.lg-tone--vivid .lg-glow { mix-blend-mode: screen; }
+.lg-logo .lg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.lg-logo .lg-shell {
+  position: absolute;
+  transform-origin: 50% 50%;
+  pointer-events: none;
+}
+.lg-logo .lg-under,
+.lg-logo .lg-art {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+.lg-logo .lg-glass {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+/* Where the engine bends the backdrop (Chromium): the dock's own line,
+   lens then saturate(1.7) brightness(1.04) (index.css, .ng-liquid--lens). */
+.lg-logo .lg-glass--lens {
+  -webkit-backdrop-filter: var(--lg-lens) saturate(1.7) brightness(1.04);
+  backdrop-filter: var(--lg-lens) saturate(1.7) brightness(1.04);
+}
+/* Everywhere else (Safari, Firefox, Bend off): the same clear glass without
+   the bend — the lens's own frost (lens.js DOCK_FROST_CLEAR, 0.35 px) and the
+   dock's saturate and brightness. It was a 1.6 px frost over the old milky
+   tints, which read as frosted glass beside the clear lens. */
+.lg-logo .lg-glass--clear {
+  -webkit-backdrop-filter: blur(0.35px) saturate(1.7) brightness(1.04);
+  backdrop-filter: blur(0.35px) saturate(1.7) brightness(1.04);
+}
+.lg-st-tint0 { stop-color: var(--lg-tint0); }
+.lg-st-tint1 { stop-color: var(--lg-tint1); }
+.lg-st-tint2 { stop-color: var(--lg-tint2); }
+.lg-st-rim0 { stop-color: var(--lg-rim0); }
+.lg-st-rim1 { stop-color: var(--lg-rim1); }
+.lg-st-rim2 { stop-color: var(--lg-rim2); }
+.lg-logo .lg-outer { stroke: var(--lg-outer); }
+.lg-logo .lg-inshadow { stroke: var(--lg-inshadow); }
+.lg-logo .lg-caustic { stroke: var(--lg-caustic); }
+.lg-logo .lg-inline { stroke: var(--lg-inline); }
+.lg-logo .lg-hair { stroke: var(--lg-hair); }
+.lg-logo .lg-spec2 { opacity: var(--lg-spec2); }
+.lg-logo .lg-sh-amb { fill: var(--lg-sh-amb); }
+.lg-logo .lg-sh-con { fill: var(--lg-sh-con); }
+.lg-logo .lg-n-shadow { fill: var(--lg-n-shadow); }
+
+/* The cover glass over the nodes: it rides the shell's transform, bends what
+   is under it where the engine can, and carries the lid's light. */
+.lg-logo .lg-cover {
+  position: absolute;
+  transform-origin: 50% 50%;
+  pointer-events: none;
+}
+.lg-logo .lg-cart {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+.lg-logo .lg-cglass {
+  position: absolute;
+  left: 0;
+  top: 0;
+  -webkit-backdrop-filter: var(--lg-clens);
+  backdrop-filter: var(--lg-clens);
+}
+.lg-st-crim0 { stop-color: var(--lg-crim0); }
+.lg-st-crim1 { stop-color: var(--lg-crim1); }
+.lg-st-crim2 { stop-color: var(--lg-crim2); }
+.lg-logo .lg-chair { stroke: var(--lg-chair); }
+.lg-logo .lg-cstreak { opacity: var(--lg-cstreak); }
+.lg-logo .lg-cstreak--wide { opacity: calc(var(--lg-cstreak) * 0.55); }
+.lg-logo .lg-cspec { opacity: var(--lg-cspec); }
+.lg-logo .lg-st-band { stop-color: var(--lg-band, rgba(255, 255, 255, 0.26)); }
+
+/* ── a pane of glass ─────────────────────────────────────────────────── */
+.ld-pane { position: absolute; left: 0; top: 0; pointer-events: none; }
+.ld-pane__svg { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.ld-pane__glass {
+  position: absolute;
+  inset: 0;
+  clip-path: circle(0px at 50% 50%);
+  -webkit-backdrop-filter: blur(1.2px) saturate(1.3) brightness(1.02);
+  backdrop-filter: blur(1.2px) saturate(1.3) brightness(1.02);
+}
+.ld-pane__glass.is-lens {
+  -webkit-backdrop-filter: var(--ld-lens) saturate(1.45) brightness(1.03);
+  backdrop-filter: var(--ld-lens) saturate(1.45) brightness(1.03);
+}
+/* A big pane's glass in pieces (GlassPane): the middle is the lens's own flat
+   middle — its 0.6 px frost, then the same saturation and brightness — as
+   plain CSS; the strips round the rim carry the lens. */
+.ld-pane__glass.is-piece { inset: auto; }
+/* GlassPane under: a layer under the glass for a page's own blur (no filter of its own here). */
+.ld-pane__under { position: absolute; inset: 0; clip-path: circle(0px at 50% 50%); }
+.ld-pane__glass.is-flat {
+  -webkit-backdrop-filter: blur(0.6px) saturate(1.45) brightness(1.03);
+  backdrop-filter: blur(0.6px) saturate(1.45) brightness(1.03);
+}
+/* A faint milk so words on the glass stay readable; the glass itself stays clear. */
+.ld-pane--card .ld-pane__glass {
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.36) 52%, rgba(255, 255, 255, 0.5));
+}
+.ld-pane--pill .ld-pane__glass {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.4));
+}
+.ld-pane--panel .ld-pane__glass {
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.46), rgba(255, 255, 255, 0.22) 50%, rgba(255, 255, 255, 0.36));
+}
+.ld-pane--inner .ld-pane__glass {
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.5));
+}
+.ld-pane__content {
+  position: absolute;
+  inset: 0;
+  clip-path: circle(0px at 50% 50%);
+  pointer-events: none;
+}
+.ld-sh--amb { fill: rgba(40, 36, 80, 0.16); }
+.ld-sh--mid { fill: rgba(20, 20, 40, 0.11); }
+.ld-sh--con { fill: rgba(0, 0, 0, 0.13); }
+.ld-glow-out { stroke: rgba(255, 255, 255, 0.8); }
+.ld-glow-in { stroke: rgba(255, 255, 255, 0.75); }
+.ld-hair { stroke: rgba(30, 30, 50, 0.16); }
+.ld-fringe--r { stroke: rgba(255, 60, 96, 0.32); }
+.ld-fringe--b { stroke: rgba(40, 140, 255, 0.32); }
+.ld-halo { opacity: 0.4; }
+
+/* ── the mark on the Desk (DexMark.jsx) ──────────────────────────────── */
+.dm-mark { position: relative; flex: none; }
+/* The bead's anchor: a zero-size point the frame moves to the rim's upper right. */
+.dm-bead-at {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+/* The "need you" count: a small bead of clear glass on the rim, the number in ink. No grain: clear, blurred, lit
+   at the edge. */
+.dm-bead {
+  position: absolute;
+  left: 0;
+  top: 0;
+  translate: -50% -50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  border-radius: 999px;
+  color: #1b1b21;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  white-space: nowrap;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.66));
+  -webkit-backdrop-filter: blur(10px) saturate(1.5);
+  backdrop-filter: blur(10px) saturate(1.5);
+  box-shadow:
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.95),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 0 0 0.5px rgba(24, 24, 40, 0.16),
+    0 1px 2px rgba(16, 16, 32, 0.12),
+    0 6px 16px -4px rgba(28, 28, 64, 0.22);
+}
+.dm-bead__digits { position: relative; display: inline-grid; overflow: hidden; height: 1.15em; align-items: center; }
+.dm-bead__n { grid-area: 1 / 1; display: block; text-align: center; }
+/* ── src/page/page.css ── */
+/* THE MASCOT'S HOST (any page) and THE STANDALONE PAGE (dex-mascot, 10 Dec 2026). Everything is scoped under
+   .dex-mascot or .dm-page, so the bundle can be dropped into a landing page without touching its own styles. */
+
+/* ── the host: a plain positioned box exactly the glass's size; the mark's 1.8× box overflows it, centred ── */
+.dex-mascot {
+  position: relative;
+  flex: none;
+  overflow: visible;
+}
+.dex-mascot__box {
+  position: absolute;
+  outline: none;
+  cursor: pointer;
+}
+.dex-mascot__box:not([role="button"]) { cursor: default; }
+.dex-mascot__box:focus-visible { outline: 2px solid rgba(20, 20, 30, 0.28); outline-offset: -14px; border-radius: 50%; }

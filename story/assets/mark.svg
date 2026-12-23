@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1244 1089" fill="currentColor" role="img" aria-label="Decision OS">
+  <!-- Traced from the brand book's construction page (ring 812 high, stroke 200, tail at 45°). -->
+  <path id="mark-ring" fill-rule="evenodd" d="M406 0H838A406 406 0 0 1 1125.1 693.1L729.6 1088.6L588.15 947.15L723.3 812H406A406 406 0 0 1 406 0ZM406 200H838A206 206 0 0 1 983.66 551.66L723.3 812V664A52 52 0 0 0 671.3 612H406A206 206 0 0 1 406 200Z"/>
+  <path id="mark-chain" d="M424.45 355.95A100.3 100.3 0 0 0 569.55 355.95A72.5 72.5 0 0 1 674.45 355.95A100.3 100.3 0 0 0 819.55 355.95A72.5 72.5 0 1 1 819.55 456.05A100.3 100.3 0 0 0 674.45 456.05A72.5 72.5 0 0 1 569.55 456.05A100.3 100.3 0 0 0 424.45 456.05A72.5 72.5 0 1 1 424.45 355.95Z"/>
+</svg>
