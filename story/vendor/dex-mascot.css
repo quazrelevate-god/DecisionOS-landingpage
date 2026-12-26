@@ -1,0 +1,788 @@
+
+/* ── src/components/dexmark/dexmark.css ── */
+/* THE DEX MARK (components/dexmark): the live mark (.lg-logo) and the big-shape glass pane (.ld-pane).
+   Moved out of the Design Lab on 6 Dec 2026 so the Desk and the lab draw the same mark; the lab's own
+   stages and controls stay in pages/designlab/logoglass/logoglass.css.
+   Colours of the glass come from the stage's tone — light, vivid, dark — as
+   custom properties, so changing the background never redraws a frame. */
+
+/* ── the mark ─────────────────────────────────────────────────────────── */
+/* R4: not shown until its first frame is drawn and its lens maps are decoded (GlassLogo showWhenReady) — the frames
+   before that are the layers' defaults (a hard halo, a square milky glass). Visibility, not opacity: an opacity on an
+   ancestor of the glass would flatten its lens. */
+.lg-logo:not([data-shown]) { visibility: hidden; }
+.lg-logo {
+  position: relative;
+  flex: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  /* light: the reference — milky clear glass on warm white */
+  --lg-tint0: rgba(255, 255, 255, 0.02);
+  --lg-tint1: rgba(255, 255, 255, 0.1);
+  --lg-tint2: rgba(255, 255, 255, 0.32);
+  --lg-rim0: rgba(255, 255, 255, 0.95);
+  --lg-rim1: rgba(170, 168, 166, 0.72);
+  --lg-rim2: rgba(118, 116, 114, 0.88);
+  --lg-outer: rgba(255, 255, 255, 0.75);
+  --lg-inshadow: rgba(70, 60, 55, 0.14);
+  --lg-caustic: rgba(255, 255, 255, 0.95);
+  --lg-inline: rgba(255, 255, 255, 0.9);
+  --lg-hair: rgba(0, 0, 0, 0.16);
+  --lg-spec2: 0.55;
+  --lg-sh-amb: rgba(60, 45, 35, 0.3);
+  --lg-sh-con: rgba(40, 30, 25, 0.24);
+  --lg-n-shadow: rgba(0, 0, 0, 0.34);
+  /* the cover glass over the nodes */
+  --lg-crim0: rgba(255, 255, 255, 0.85);
+  --lg-crim1: rgba(255, 255, 255, 0.18);
+  --lg-crim2: rgba(150, 146, 142, 0.38);
+  --lg-chair: rgba(0, 0, 0, 0.07);
+  --lg-cstreak: 0.28;
+  --lg-cspec: 0.85;
+  --lg-band: rgba(255, 255, 255, 0.26);
+}
+.lg-tone--vivid {
+  --lg-tint0: rgba(255, 255, 255, 0.06);
+  --lg-tint1: rgba(255, 255, 255, 0.12);
+  --lg-tint2: rgba(255, 255, 255, 0.3);
+  --lg-rim0: rgba(255, 255, 255, 1);
+  --lg-rim1: rgba(255, 255, 255, 0.38);
+  --lg-rim2: rgba(255, 255, 255, 0.72);
+  --lg-outer: rgba(255, 255, 255, 0.4);
+  --lg-inshadow: rgba(0, 0, 0, 0.16);
+  --lg-caustic: rgba(255, 255, 255, 0.75);
+  --lg-inline: rgba(255, 255, 255, 0.72);
+  --lg-hair: rgba(0, 0, 0, 0.2);
+  --lg-spec2: 0.7;
+  --lg-sh-amb: rgba(20, 10, 40, 0.32);
+  --lg-sh-con: rgba(20, 10, 30, 0.28);
+  --lg-n-shadow: rgba(0, 0, 0, 0.5);
+  --lg-crim0: rgba(255, 255, 255, 0.9);
+  --lg-crim1: rgba(255, 255, 255, 0.2);
+  --lg-crim2: rgba(255, 255, 255, 0.4);
+  --lg-chair: rgba(0, 0, 0, 0.1);
+  --lg-cstreak: 0.36;
+  --lg-cspec: 0.9;
+}
+.lg-tone--dark {
+  --lg-tint0: rgba(255, 255, 255, 0.03);
+  --lg-tint1: rgba(255, 255, 255, 0.05);
+  --lg-tint2: rgba(255, 255, 255, 0.13);
+  --lg-rim0: rgba(255, 255, 255, 0.9);
+  --lg-rim1: rgba(255, 255, 255, 0.18);
+  --lg-rim2: rgba(255, 255, 255, 0.52);
+  --lg-outer: rgba(255, 255, 255, 0.12);
+  --lg-inshadow: rgba(0, 0, 0, 0.45);
+  --lg-caustic: rgba(255, 255, 255, 0.35);
+  --lg-inline: rgba(255, 255, 255, 0.36);
+  --lg-hair: rgba(0, 0, 0, 0.6);
+  --lg-spec2: 0.75;
+  --lg-sh-amb: rgba(0, 0, 0, 0.6);
+  --lg-sh-con: rgba(0, 0, 0, 0.55);
+  --lg-n-shadow: rgba(0, 0, 0, 0.75);
+  --lg-crim0: rgba(255, 255, 255, 0.6);
+  --lg-crim1: rgba(255, 255, 255, 0.1);
+  --lg-crim2: rgba(255, 255, 255, 0.24);
+  --lg-chair: rgba(0, 0, 0, 0.35);
+  --lg-cstreak: 0.3;
+  --lg-cspec: 0.7;
+  --lg-band: rgba(255, 255, 255, 0.2);
+}
+/* THE GLASS IS CLEAR (2026-12-05, founder: "no need to apply the same level
+   of translucence" as the dock): the milky body thins to a breath, so what
+   the lens bends — and the colour it splits at the rim — reads through
+   instead of under a white wash. The same with or without the bend. */
+.lg-logo.lg-tone--light {
+  --lg-tint0: rgba(255, 255, 255, 0);
+  --lg-tint1: rgba(255, 255, 255, 0.03);
+  --lg-tint2: rgba(255, 255, 255, 0.14);
+  --lg-caustic: rgba(255, 255, 255, 0.8);
+}
+.lg-logo.lg-tone--vivid {
+  --lg-tint0: rgba(255, 255, 255, 0);
+  --lg-tint1: rgba(255, 255, 255, 0.03);
+  --lg-tint2: rgba(255, 255, 255, 0.12);
+  --lg-caustic: rgba(255, 255, 255, 0.6);
+}
+.lg-logo.lg-tone--dark {
+  --lg-tint1: rgba(255, 255, 255, 0.02);
+  --lg-tint2: rgba(255, 255, 255, 0.07);
+}
+.lg-logo .lg-glow,
+.lg-logo .lg-nodes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+.lg-logo .lg-glow {
+  width: 100%;
+  height: 100%;
+}
+/* On a bright colour ground the glow lights the colour under it (screen)
+   instead of laying more paint over it, so it still reads as light. */
+.lg-tone--vivid .lg-glow { mix-blend-mode: screen; }
+.lg-logo .lg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.lg-logo .lg-shell {
+  position: absolute;
+  transform-origin: 50% 50%;
+  pointer-events: none;
+}
+.lg-logo .lg-under,
+.lg-logo .lg-art {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+.lg-logo .lg-glass {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+/* Where the engine bends the backdrop (Chromium): the dock's own line,
+   lens then saturate(1.7) brightness(1.04) (index.css, .ng-liquid--lens). */
+.lg-logo .lg-glass--lens {
+  -webkit-backdrop-filter: var(--lg-lens) saturate(1.7) brightness(1.04);
+  backdrop-filter: var(--lg-lens) saturate(1.7) brightness(1.04);
+}
+/* Everywhere else (Safari, Firefox, Bend off): the same clear glass without
+   the bend — the lens's own frost (lens.js DOCK_FROST_CLEAR, 0.35 px) and the
+   dock's saturate and brightness. It was a 1.6 px frost over the old milky
+   tints, which read as frosted glass beside the clear lens. */
+.lg-logo .lg-glass--clear {
+  -webkit-backdrop-filter: blur(0.35px) saturate(1.7) brightness(1.04);
+  backdrop-filter: blur(0.35px) saturate(1.7) brightness(1.04);
+}
+.lg-st-tint0 { stop-color: var(--lg-tint0); }
+.lg-st-tint1 { stop-color: var(--lg-tint1); }
+.lg-st-tint2 { stop-color: var(--lg-tint2); }
+.lg-st-rim0 { stop-color: var(--lg-rim0); }
+.lg-st-rim1 { stop-color: var(--lg-rim1); }
+.lg-st-rim2 { stop-color: var(--lg-rim2); }
+.lg-logo .lg-outer { stroke: var(--lg-outer); }
+.lg-logo .lg-inshadow { stroke: var(--lg-inshadow); }
+.lg-logo .lg-caustic { stroke: var(--lg-caustic); }
+.lg-logo .lg-inline { stroke: var(--lg-inline); }
+.lg-logo .lg-hair { stroke: var(--lg-hair); }
+.lg-logo .lg-spec2 { opacity: var(--lg-spec2); }
+.lg-logo .lg-sh-amb { fill: var(--lg-sh-amb); }
+.lg-logo .lg-sh-con { fill: var(--lg-sh-con); }
+.lg-logo .lg-n-shadow { fill: var(--lg-n-shadow); }
+
+/* The cover glass over the nodes: it rides the shell's transform, bends what
+   is under it where the engine can, and carries the lid's light. */
+.lg-logo .lg-cover {
+  position: absolute;
+  transform-origin: 50% 50%;
+  pointer-events: none;
+}
+.lg-logo .lg-cart {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+.lg-logo .lg-cglass {
+  position: absolute;
+  left: 0;
+  top: 0;
+  -webkit-backdrop-filter: var(--lg-clens);
+  backdrop-filter: var(--lg-clens);
+}
+.lg-st-crim0 { stop-color: var(--lg-crim0); }
+.lg-st-crim1 { stop-color: var(--lg-crim1); }
+.lg-st-crim2 { stop-color: var(--lg-crim2); }
+.lg-logo .lg-chair { stroke: var(--lg-chair); }
+.lg-logo .lg-cstreak { opacity: var(--lg-cstreak); }
+.lg-logo .lg-cstreak--wide { opacity: calc(var(--lg-cstreak) * 0.55); }
+.lg-logo .lg-cspec { opacity: var(--lg-cspec); }
+.lg-logo .lg-st-band { stop-color: var(--lg-band, rgba(255, 255, 255, 0.26)); }
+
+/* ── a pane of glass ─────────────────────────────────────────────────── */
+.ld-pane { position: absolute; left: 0; top: 0; pointer-events: none; }
+.ld-pane__svg { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.ld-pane__glass {
+  position: absolute;
+  inset: 0;
+  clip-path: circle(0px at 50% 50%);
+  -webkit-backdrop-filter: blur(1.2px) saturate(1.3) brightness(1.02);
+  backdrop-filter: blur(1.2px) saturate(1.3) brightness(1.02);
+}
+.ld-pane__glass.is-lens {
+  -webkit-backdrop-filter: var(--ld-lens) saturate(1.45) brightness(1.03);
+  backdrop-filter: var(--ld-lens) saturate(1.45) brightness(1.03);
+}
+/* A big pane's glass in pieces (GlassPane): the middle is the lens's own flat
+   middle — its 0.6 px frost, then the same saturation and brightness — as
+   plain CSS; the strips round the rim carry the lens. */
+.ld-pane__glass.is-piece { inset: auto; }
+/* GlassPane under: a layer under the glass for a page's own blur (no filter of its own here). */
+.ld-pane__under { position: absolute; inset: 0; clip-path: circle(0px at 50% 50%); }
+.ld-pane__glass.is-flat {
+  -webkit-backdrop-filter: blur(0.6px) saturate(1.45) brightness(1.03);
+  backdrop-filter: blur(0.6px) saturate(1.45) brightness(1.03);
+}
+/* A faint milk so words on the glass stay readable; the glass itself stays clear. */
+.ld-pane--card .ld-pane__glass {
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.36) 52%, rgba(255, 255, 255, 0.5));
+}
+.ld-pane--pill .ld-pane__glass {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.4));
+}
+.ld-pane--panel .ld-pane__glass {
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.46), rgba(255, 255, 255, 0.22) 50%, rgba(255, 255, 255, 0.36));
+}
+.ld-pane--inner .ld-pane__glass {
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.5));
+}
+.ld-pane__content {
+  position: absolute;
+  inset: 0;
+  clip-path: circle(0px at 50% 50%);
+  pointer-events: none;
+}
+.ld-sh--amb { fill: rgba(40, 36, 80, 0.16); }
+.ld-sh--mid { fill: rgba(20, 20, 40, 0.11); }
+.ld-sh--con { fill: rgba(0, 0, 0, 0.13); }
+.ld-glow-out { stroke: rgba(255, 255, 255, 0.8); }
+.ld-glow-in { stroke: rgba(255, 255, 255, 0.75); }
+.ld-hair { stroke: rgba(30, 30, 50, 0.16); }
+.ld-fringe--r { stroke: rgba(255, 60, 96, 0.32); }
+.ld-fringe--b { stroke: rgba(40, 140, 255, 0.32); }
+.ld-halo { opacity: 0.4; }
+
+/* ── the mark on the Desk (DexMark.jsx) ──────────────────────────────── */
+.dm-mark { position: relative; flex: none; }
+/* The bead's anchor: a zero-size point the frame moves to the rim's upper right. */
+.dm-bead-at {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+/* The "need you" count: a small bead of clear glass on the rim, the number in ink. No grain: clear, blurred, lit
+   at the edge. */
+.dm-bead {
+  position: absolute;
+  left: 0;
+  top: 0;
+  translate: -50% -50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  border-radius: 999px;
+  color: #1b1b21;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  white-space: nowrap;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.66));
+  -webkit-backdrop-filter: blur(10px) saturate(1.5);
+  backdrop-filter: blur(10px) saturate(1.5);
+  box-shadow:
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.95),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 0 0 0.5px rgba(24, 24, 40, 0.16),
+    0 1px 2px rgba(16, 16, 32, 0.12),
+    0 6px 16px -4px rgba(28, 28, 64, 0.22);
+}
+.dm-bead__digits { position: relative; display: inline-grid; overflow: hidden; height: 1.15em; align-items: center; }
+.dm-bead__n { grid-area: 1 / 1; display: block; text-align: center; }
+
+
+/* ── src/pages/designlab/logoglass/logoglass.css ── */
+/* The logo lab's own stages, backgrounds and controls. The mark itself (.lg-logo) and its glass are styled in
+   components/dexmark/dexmark.css, which comes with the mark (6 Dec 2026). */
+
+/* ── backgrounds the glass sits on ───────────────────────────────────── */
+.lg-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.lg-bg__layer {
+  position: absolute;
+  inset: -20%;
+}
+.lg-bg--ground { background: hsl(var(--nm-bg, 225 7% 92%)); }
+.lg-bg--ground .lg-bg__layer {
+  background: radial-gradient(60% 50% at 50% 30%, rgba(255, 255, 255, 0.55), transparent 70%);
+}
+.lg-bg--paper { background: #f8f4f0; }
+.lg-bg--paper .lg-bg__layer {
+  background: radial-gradient(55% 45% at 50% 35%, rgba(255, 255, 255, 0.7), transparent 70%);
+}
+.lg-bg--colour { background: #2a1d5c; }
+.lg-bg--colour .lg-bg__layer {
+  background:
+    radial-gradient(32% 38% at 22% 26%, #ff8a3d 0%, rgba(255, 138, 61, 0) 70%),
+    radial-gradient(34% 40% at 78% 22%, #ff3d8b 0%, rgba(255, 61, 139, 0) 72%),
+    radial-gradient(40% 44% at 72% 78%, #3d7bff 0%, rgba(61, 123, 255, 0) 72%),
+    radial-gradient(34% 38% at 24% 78%, #19c9a5 0%, rgba(25, 201, 165, 0) 70%),
+    radial-gradient(22% 26% at 50% 50%, #ffd23d 0%, rgba(255, 210, 61, 0) 70%),
+    linear-gradient(135deg, #ffb13d, #ff5f6d 38%, #6a5cff 68%, #1bb6c9);
+}
+.lg-bg--grid { background: #f3f1ee; }
+.lg-bg--grid .lg-bg__layer {
+  background:
+    repeating-linear-gradient(90deg, rgba(20, 20, 28, 0.88) 0 9px, transparent 9px 30px),
+    linear-gradient(0deg, transparent 0 46%, #ff5a36 46% 54%, transparent 54%),
+    repeating-linear-gradient(0deg, rgba(40, 90, 255, 0.35) 0 1px, transparent 1px 24px);
+  opacity: 0.85;
+}
+.lg-bg__text {
+  position: absolute;
+  inset: -10% -20%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: #121216;
+  white-space: nowrap;
+  opacity: 0.9;
+}
+/* Photo: a dusk skyline drawn in code (Backdrop.jsx), hard edges everywhere. */
+.lg-bg--photo { background: #140f2b; }
+.lg-bg--photo .lg-bg__layer {
+  background-size: cover;
+  background-position: 50% 62%;
+  background-repeat: no-repeat;
+}
+/* Columns: dense set type over a fine grid. */
+.lg-bg--columns { background: #f6f3ee; }
+.lg-bg--columns .lg-bg__layer {
+  background:
+    repeating-linear-gradient(0deg, rgba(30, 60, 160, 0.12) 0 1px, transparent 1px 12px),
+    repeating-linear-gradient(90deg, rgba(30, 60, 160, 0.12) 0 1px, transparent 1px 12px);
+}
+/* The type itself is an image painted once (Backdrop.jsx, columnsImage). */
+.lg-bg__cols {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.lg-bg--dark { background: #0b0c10; }
+.lg-bg--dark .lg-bg__layer {
+  background:
+    radial-gradient(30% 34% at 28% 30%, rgba(80, 110, 255, 0.4), transparent 70%),
+    radial-gradient(28% 30% at 74% 70%, rgba(255, 80, 160, 0.28), transparent 70%),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 28px);
+}
+.lg-bg.is-drift .lg-bg__layer,
+.lg-bg.is-drift .lg-bg__text {
+  animation: lg-drift 16s ease-in-out infinite alternate;
+}
+@keyframes lg-drift {
+  from { transform: translate3d(-5%, -3%, 0) rotate(-5deg) scale(1.04); }
+  to { transform: translate3d(5%, 3%, 0) rotate(5deg) scale(1.1); }
+}
+
+/* ── the lab page ─────────────────────────────────────────────────────── */
+.lg-page {
+  --lg-ink: #141416;
+  --lg-mute: #6b6b72;
+  --lg-line: rgba(20, 20, 30, 0.1);
+  min-height: calc(100vh / var(--ui-scale, 1));
+  background: #f4f2ef;
+  color: var(--lg-ink);
+  padding: 20px max(16px, env(safe-area-inset-right, 0px)) 64px max(16px, env(safe-area-inset-left, 0px));
+}
+.lg-wrap { max-width: 1280px; margin: 0 auto; }
+.lg-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; margin-bottom: 16px; }
+.lg-head h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; text-wrap: balance; }
+.lg-head p { margin-top: 6px; max-width: 68ch; color: var(--lg-mute); font-size: 14px; line-height: 1.5; }
+.lg-back { font-size: 13px; font-weight: 600; color: var(--lg-mute); text-decoration: none; }
+.lg-back:hover { color: var(--lg-ink); }
+
+.lg-controls {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  align-items: center;
+  margin-bottom: 18px;
+  padding: 12px 14px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.62);
+  -webkit-backdrop-filter: blur(18px) saturate(1.6);
+  backdrop-filter: blur(18px) saturate(1.6);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 10px 30px -14px rgba(30, 25, 20, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+.lg-ctl { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.lg-ctl__label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lg-mute);
+}
+.lg-seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(20, 20, 30, 0.06);
+  box-shadow: inset 0 1px 2px rgba(20, 20, 30, 0.08);
+}
+.lg-seg button,
+.lg-btn {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #3a3a40;
+  white-space: nowrap;
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.12s ease, box-shadow 0.18s ease;
+}
+.lg-seg button:hover { color: var(--lg-ink); background: rgba(255, 255, 255, 0.7); }
+.lg-seg button:active,
+.lg-btn:active { transform: scale(0.96); }
+.lg-seg button.is-on {
+  background: var(--lg-ink);
+  color: #fff;
+  box-shadow: 0 4px 10px -4px rgba(0, 0, 0, 0.5);
+}
+.lg-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid var(--lg-line);
+}
+.lg-btn:hover { background: #fff; }
+.lg-btn.is-on { background: var(--lg-ink); color: #fff; border-color: transparent; }
+.lg-fps { margin-left: auto; font-size: 12px; font-variant-numeric: tabular-nums; color: var(--lg-mute); }
+.lg-note { font-size: 12px; color: #b4442a; }
+
+.lg-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 18px;
+  margin-bottom: 36px;
+}
+@media (max-width: 960px) {
+  .lg-hero { grid-template-columns: minmax(0, 1fr); }
+}
+.lg-stage {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+  box-shadow: inset 0 0 0 1px var(--lg-line);
+}
+.lg-stage > *:not(.lg-bg) { position: relative; }
+.lg-hero .lg-stage { min-height: 560px; padding: 8px 16px 36px; }
+.lg-word {
+  font-size: 46px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: #1c1c1f;
+}
+.lg-word span { opacity: 0.55; }
+.lg-cap {
+  margin-top: 14px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: #55555c;
+  min-height: 1em;
+}
+.lg-stage.is-dark .lg-word,
+.lg-stage.is-vivid .lg-word { color: #fff; }
+.lg-stage.is-dark .lg-cap,
+.lg-stage.is-vivid .lg-cap { color: rgba(255, 255, 255, 0.75); }
+.lg-stage.is-vivid .lg-word { text-shadow: 0 2px 18px rgba(0, 0, 0, 0.25); }
+/* On the text-and-grid ground the wordmark sits on a small frosted plate, so
+   it stays readable over the busy lines (the logo itself stays bare). */
+.lg-mark { display: flex; flex-direction: column; align-items: center; border-radius: 22px; padding: 12px 24px 10px; }
+.lg-stage.on-grid .lg-mark,
+.lg-stage.on-columns .lg-mark {
+  background: rgba(247, 245, 241, 0.74);
+  -webkit-backdrop-filter: blur(14px) saturate(1.15);
+  backdrop-filter: blur(14px) saturate(1.15);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7), 0 10px 30px rgba(20, 20, 30, 0.1);
+}
+
+.lg-panel {
+  border-radius: 24px;
+  padding: 20px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--lg-line);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+.lg-panel h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }
+.lg-panel p { font-size: 14px; line-height: 1.5; color: #4a4a50; }
+.lg-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 999px;
+  background: var(--lg-ink);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.lg-tag--soft { background: rgba(20, 20, 30, 0.07); color: var(--lg-ink); }
+.lg-dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; font-size: 13px; }
+.lg-dl dt { color: var(--lg-mute); }
+.lg-dl dd { font-weight: 600; }
+
+.lg-section { margin-bottom: 40px; }
+.lg-section h2 { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; }
+.lg-section > p { margin-top: 4px; margin-bottom: 14px; color: var(--lg-mute); font-size: 14px; max-width: 70ch; }
+.lg-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 16px;
+}
+.lg-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--lg-line);
+  /* Rounded by clip-path, not overflow: hidden. In Chrome a glass clipped to
+     its outline (clip-path: path) with a backdrop filter draws NO backdrop
+     effect when it sits inside a rounded overflow clip that holds another
+     overflow clip (the card around its stage): every card's lens was
+     silently off (measured: lens on vs off, 0.06 difference; with this, 5.9). */
+  clip-path: inset(0 round 22px);
+  animation: lg-rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  transition: box-shadow 0.2s ease;
+}
+/* The chosen card's ring sits above the live stage, so it reads all round. */
+.lg-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 2px var(--lg-ink);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+  z-index: 3;
+}
+.lg-card.is-on::after { opacity: 1; }
+.lg-card .lg-stage { border-radius: 0; height: 250px; box-shadow: none; }
+.lg-card__body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.lg-card__title { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; }
+.lg-card__desc { font-size: 13px; line-height: 1.45; color: #5a5a60; flex: 1; }
+.lg-card__foot { display: flex; justify-content: flex-end; margin-top: 4px; }
+@keyframes lg-rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.lg-notes { font-size: 13px; line-height: 1.55; color: #4a4a50; max-width: 80ch; }
+.lg-notes li { margin-top: 4px; }
+.lg-notes ul { list-style: disc; padding-left: 18px; }
+
+@media (max-width: 520px) {
+  .lg-hero .lg-stage { min-height: 440px; }
+  .lg-word { font-size: 34px; }
+  .lg-controls { position: static; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lg-card { animation: none; }
+  .lg-bg.is-drift .lg-bg__layer,
+  .lg-bg.is-drift .lg-bg__text { animation: none; }
+}
+
+
+/* ── src/page/page.css ── */
+/* THE MASCOT'S HOST (any page) and THE STANDALONE PAGE (dex-mascot, 10 Dec 2026). Everything is scoped under
+   .dex-mascot or .dm-page, so the bundle can be dropped into a landing page without touching its own styles. */
+
+/* ── the host: a plain positioned box exactly the glass's size; the mark's 1.8× box overflows it, centred ── */
+.dex-mascot {
+  position: relative;
+  flex: none;
+  overflow: visible;
+}
+.dex-mascot__box {
+  position: absolute;
+  outline: none;
+  cursor: pointer;
+}
+.dex-mascot__box:not([role="button"]) { cursor: default; }
+.dex-mascot__box:focus-visible { outline: 2px solid rgba(20, 20, 30, 0.28); outline-offset: -14px; border-radius: 50%; }
+
+/* ── the page ──────────────────────────────────────────────────────────── */
+.dm-page {
+  --lg-ink: #141416;
+  --lg-mute: #6b6b72;
+  --lg-line: rgba(20, 20, 30, 0.1);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  height: 100vh;
+  height: 100dvh;
+  background: #f4f2ef;
+  color: var(--lg-ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.dm-page.no-panel { grid-template-columns: minmax(0, 1fr); }
+.dm-page *,
+.dm-page *::before,
+.dm-page *::after { box-sizing: border-box; }
+.dm-page h1,
+.dm-page h2,
+.dm-page h3,
+.dm-page p { margin: 0; }
+/* The lab's buttons lean on Tailwind's reset; this is that reset, for the page's own buttons only. */
+.dm-page button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  margin: 0;
+}
+.dm-page .lg-seg button,
+.dm-page .lg-btn { font-size: 13px; font-weight: 600; color: #3a3a40; }
+.dm-page .lg-seg button.is-on,
+.dm-page .lg-btn.is-on { color: #fff; }
+.dm-page .lg-btn { border: 1px solid var(--lg-line); }
+.dm-page .lg-btn.is-on { border-color: transparent; }
+
+/* The stage fills its column; the mark sits in its middle. No rounded overflow clip round the glass (see
+   logoglass.css .lg-card: a rounded clip holding another clip turns Chrome's backdrop bend off). */
+.dm-stage.lg-stage {
+  border-radius: 0;
+  box-shadow: none;
+  min-height: 0;
+  height: 100%;
+}
+.dm-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.dm-word { position: relative; z-index: 1; }
+.dm-show {
+  position: absolute !important;
+  top: 14px;
+  right: 14px;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.72) !important;
+  border: 1px solid rgba(20, 20, 30, 0.1) !important;
+  color: #2a2a30 !important;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  z-index: 5;
+}
+
+.dm-panel {
+  min-height: 0;
+  overflow-y: auto;
+  padding: 18px 18px 24px;
+  background: rgba(252, 251, 249, 0.96);
+  border-left: 1px solid var(--lg-line);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.dm-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.dm-head h1 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
+.dm-head p { margin-top: 2px; font-size: 13px; color: var(--lg-mute); }
+.dm-now {
+  border-radius: 18px;
+  padding: 14px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--lg-line);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.dm-now h2 { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
+.dm-now p { font-size: 13px; line-height: 1.5; color: #4a4a50; }
+.dm-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.dm-mute { color: var(--lg-mute); font-weight: 500; }
+.dm-warn { color: #b4442a !important; }
+.dm-sec { display: flex; flex-direction: column; gap: 8px; }
+.dm-sec h3 {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lg-mute);
+}
+.dm-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.dm-row input[type="range"] { flex: 1; min-width: 120px; accent-color: #141416; }
+.dm-val { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; min-width: 52px; text-align: right; }
+.dm-grid2 { gap: 10px; }
+.dm-ctl { display: flex; align-items: center; gap: 8px; min-width: 0; flex-wrap: wrap; }
+.dm-ctl--wrap .lg-seg { border-radius: 16px; }
+.dm-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+}
+.dm-item {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+  padding: 6px 9px;
+  border-radius: 10px;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  line-height: 1.25;
+  text-align: left;
+  color: #3a3a40;
+  background: rgba(20, 20, 30, 0.04) !important;
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
+}
+.dm-item b { font-weight: 700; font-variant-numeric: tabular-nums; min-width: 2.3em; }
+.dm-item:hover { background: rgba(20, 20, 30, 0.08) !important; }
+.dm-item:active { transform: scale(0.97); }
+.dm-item.is-on { background: #141416 !important; color: #fff !important; }
+.dm-item.is-soft { box-shadow: inset 0 0 0 1.5px #141416; }
+.dm-foot { margin-top: auto; display: flex; flex-direction: column; gap: 6px; font-size: 12px; line-height: 1.5; color: var(--lg-mute); }
+.dm-foot .lg-fps { margin-left: 0; }
+.dm-foot code { font-size: 11.5px; background: rgba(20, 20, 30, 0.06); padding: 1px 5px; border-radius: 6px; }
+
+@media (max-width: 860px) {
+  .dm-page { grid-template-columns: minmax(0, 1fr); grid-template-rows: 62vh auto; height: auto; min-height: 100vh; }
+  .dm-page.no-panel { grid-template-rows: 100vh; }
+  .dm-panel { overflow: visible; border-left: 0; border-top: 1px solid var(--lg-line); }
+}
+
